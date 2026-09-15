@@ -14,7 +14,6 @@ import net.minecraft.util.Hand;
 import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.jetbrains.annotations.NotNull;
 
-import java.awt.*;
 import java.util.Random;
 
 public class PoisonInjectorItem extends Item {

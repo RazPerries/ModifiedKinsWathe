@@ -12,8 +12,6 @@ import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.BsXinQin.kinswathe.roles.kidnapper.KidnapperComponent;
 import org.jetbrains.annotations.NotNull;
 
-import java.awt.*;
-
 public class KnockoutDrugItem extends Item {
 
     public KnockoutDrugItem(@NotNull Settings settings) {super(settings);}

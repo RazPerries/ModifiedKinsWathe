@@ -12,7 +12,6 @@ import net.minecraft.util.Identifier;
 import org.BsXinQin.kinswathe.KinsWathe;
 import org.jetbrains.annotations.NotNull;
 
-import java.awt.*;
 import java.util.Random;
 
 public record BlowgunC2SPacket(int target) implements CustomPayload {

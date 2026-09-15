@@ -19,8 +19,6 @@ import org.ladysnake.cca.api.v3.entity.RespawnCopyStrategy;
 import org.ladysnake.cca.api.v3.world.WorldComponentFactoryRegistry;
 import org.ladysnake.cca.api.v3.world.WorldComponentInitializer;
 
-import java.awt.*;
-
 public class KinsWatheComponents implements EntityComponentInitializer, WorldComponentInitializer {
 
     @Override

@@ -1,8 +1,6 @@
 package org.BsXinQin.kinswathe.items;
 
-import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
-import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -15,8 +13,6 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 import org.BsXinQin.kinswathe.KinsWatheItems;
-import org.BsXinQin.kinswathe.KinsWatheRoles;
-import org.agmas.harpymodloader.component.WorldModifierComponent;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
