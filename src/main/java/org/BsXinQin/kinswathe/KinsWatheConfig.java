@@ -64,8 +64,6 @@ public class KinsWatheConfig {
     @SerialEntry(comment = "Drugmaker: modify generation player limit, get coins when someone was poisoned and price of Poison Injector and Blowgun.")
     public int DrugmakerPlayerLimit = 10;
     @SerialEntry
-    public int DrugmakerGetCoins = 50;
-    @SerialEntry
     public int DrugmakerPoisonInjectorPrice = 100;
     @SerialEntry
     public int DrugmakerBlowgunPrice = 175;

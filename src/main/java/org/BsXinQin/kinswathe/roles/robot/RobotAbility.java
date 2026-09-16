@@ -33,7 +33,7 @@ public class RobotAbility {
                 player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, KinsWatheConfig.HANDLER.instance().RobotAbilityDuration * 20, 0, false, false, true));
                 player.playSoundToPlayer(SoundEvents.ENTITY_IRON_GOLEM_HURT, SoundCategory.PLAYERS, 1.0f, 1.0f);
                 playerShopComponent.setBalance(playerShopComponent.balance - robotComponent.calibrationCost);
-                ability.setAbilityCooldown(GameConstants.getInTicks(1,30)/20);
+                ability.setAbilityCooldown(KinsWatheConfig.HANDLER.instance().RobotAbilityCooldown);
             } else {
                 player.sendMessage(Text.translatable("tip.kinswathe.ability.not_enough_money", robotComponent.calibrationCost).formatted(Formatting.DARK_RED), true);
 
