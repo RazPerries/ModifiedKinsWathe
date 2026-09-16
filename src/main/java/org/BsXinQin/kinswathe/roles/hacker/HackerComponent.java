@@ -32,7 +32,6 @@ import org.BsXinQin.kinswathe.component.AbilityPlayerComponent;
 import org.BsXinQin.kinswathe.component.GameSafeComponent;
 import org.BsXinQin.kinswathe.component.PlayerEffectComponent;
 import org.agmas.harpymodloader.Harpymodloader;
-import org.agmas.harpymodloader.component.WorldModifierComponent;
 import org.jetbrains.annotations.NotNull;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
@@ -98,11 +97,9 @@ public class HackerComponent implements AutoSyncedComponent, ServerTickingCompon
     public void addRoleOnPhone(@NotNull PlayerEntity hacker) {
         if (this.hackingTime == KinsWatheConfig.HANDLER.instance().HackerHackingTime * 20) {
             GameWorldComponent gameWorld = GameWorldComponent.KEY.get(this.player.getWorld());
-            WorldModifierComponent modifier = WorldModifierComponent.KEY.get(this.player.getWorld());
             PlayerShopComponent hackerShop = PlayerShopComponent.KEY.get(hacker);
             if (KinsWatheConfig.HANDLER.instance().HackerHasShop) {
-                if (modifier.isModifier(hacker, KinsWatheRoles.TASKMASTER)) hackerShop.balance += 150;
-                else hackerShop.balance += 100;
+                hackerShop.balance += 100;
                 hackerShop.sync();
             }
             Role targetRole = gameWorld.getRole(this.player);

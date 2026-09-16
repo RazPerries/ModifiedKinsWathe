@@ -12,7 +12,6 @@ import org.BsXinQin.kinswathe.component.GameSafeComponent;
 import org.BsXinQin.kinswathe.component.PlayerEffectComponent;
 import org.BsXinQin.kinswathe.roles.cook.CookComponent;
 import org.BsXinQin.kinswathe.roles.dreamer.DreamerComponent;
-import org.BsXinQin.kinswathe.roles.dreamer.DreamerKillerComponent;
 import org.BsXinQin.kinswathe.roles.hacker.HackerComponent;
 import org.BsXinQin.kinswathe.roles.hacker.HackerPhoneComponent;
 import org.BsXinQin.kinswathe.roles.hunter.HunterComponent;
@@ -42,7 +41,6 @@ public class GameFnctionsMixin {
         AbilityPlayerComponent.KEY.get(player).reset();
         CookComponent.KEY.get(player).reset();
         DreamerComponent.KEY.get(player).reset();
-        DreamerKillerComponent.KEY.get(player).reset();
         HackerComponent.KEY.get(player).reset();
         HackerPhoneComponent.KEY.get(player).reset();
         HunterComponent.KEY.get(player).reset();

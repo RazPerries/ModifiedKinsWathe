@@ -61,9 +61,6 @@ public class KinsWatheConfig {
     @SerialEntry(comment = "Cook: modify price of Pan.")
     public int CookPanPrice = 150;
 
-    @SerialEntry(comment = "Dreamer: modify initial quantity of Dream Imprint.")
-    public int DreamerInitialItemQuantity = 1;
-
     @SerialEntry(comment = "Drugmaker: modify generation player limit, get coins when someone was poisoned and price of Poison Injector and Blowgun.")
     public int DrugmakerPlayerLimit = 10;
     @SerialEntry
@@ -95,8 +92,6 @@ public class KinsWatheConfig {
 
     @SerialEntry(comment = "Kidnapper: modify price of Knockout Drug and get additional coins when kill dazed player.")
     public int KidnapperKnockoutDrugPrice = 150;
-    @SerialEntry
-    public int KidnapperGetAdditionalCoins = 100;
 
     @SerialEntry(comment = "Physician: modify price of Pill.")
     public int PhysicianPillPrice = 150;

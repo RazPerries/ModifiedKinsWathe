@@ -18,7 +18,6 @@ public abstract class PassiveIncomeMixin {
     @WrapOperation(method = "tickServerGameLoop", at = @At(value = "INVOKE", target = "Ldev/doctor4t/wathe/cca/GameWorldComponent;canUseKillerFeatures(Lnet/minecraft/entity/player/PlayerEntity;)Z"))
     public boolean setPassiveIncome(@NotNull GameWorldComponent gameWorld, @NotNull PlayerEntity player, @NotNull Operation<Boolean> original) {
         if (gameWorld.isRole(player, KinsWatheRoles.COOK) ||
-            gameWorld.isRole(player, KinsWatheRoles.DREAMER) ||
            (KinsWatheConfig.HANDLER.instance().HackerHasShop && gameWorld.isRole(player, KinsWatheRoles.HACKER))) return true;
         return original.call(gameWorld,player);
     }

@@ -18,7 +18,6 @@ public abstract class KidnapperKeyControlledMixin {
     @Unique
     private void controlledLockKeys(@NotNull CallbackInfoReturnable<Boolean> cir) {
         if (MinecraftClient.getInstance().player == null) return;
-        GameWorldComponent gameWorld = GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
         KidnapperComponent playerControlled = KidnapperComponent.KEY.get(MinecraftClient.getInstance().player);
         if (WatheClient.isPlayerAliveAndInSurvival()) {
             KeyBinding key = (KeyBinding) (Object) this;

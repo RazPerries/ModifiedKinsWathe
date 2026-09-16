@@ -10,7 +10,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
@@ -18,7 +17,6 @@ import org.BsXinQin.kinswathe.component.AbilityPlayerComponent;
 import org.BsXinQin.kinswathe.packet.host.AbilityC2SPacket;
 import org.BsXinQin.kinswathe.packet.roles.BodymakerC2SPacket;
 import org.BsXinQin.kinswathe.roles.bodymaker.BodymakerAbility;
-import org.BsXinQin.kinswathe.roles.dreamer.DreamerKillerComponent;
 import org.BsXinQin.kinswathe.roles.hacker.HackerPhoneComponent;
 import org.BsXinQin.kinswathe.roles.hunter.HunterAbility;
 import org.BsXinQin.kinswathe.roles.robot.RobotAbility;
@@ -63,16 +61,6 @@ public class KinsWatheRoles {
             WatheRoles.CIVILIAN.getMaxSprintTime(),
             false
     ));
-    //梦者
-    public static Role DREAMER = registerNoellesRole(new Role(
-            Identifier.of(KinsWathe.MOD_ID, "dreamer"),
-            new Color(52, 56, 128).getRGB(),
-            false,
-            false,
-            Role.MoodType.FAKE,
-            WatheRoles.CIVILIAN.getMaxSprintTime(),
-            true
-    ));
     //制毒师
     public static Role DRUGMAKER = registerRole(new Role(
             Identifier.of(KinsWathe.MOD_ID, "drugmaker"),
@@ -97,16 +85,6 @@ public class KinsWatheRoles {
     public static Role HUNTER = registerRole(new Role(
             Identifier.of(KinsWathe.MOD_ID, "hunter"),
             new Color(12, 80, 1).getRGB(),
-            false,
-            true,
-            Role.MoodType.FAKE,
-            WatheRoles.CIVILIAN.getMaxSprintTime()*2,
-            true
-    ));
-    //绑匪
-    public static Role KIDNAPPER = registerRole(new Role(
-            Identifier.of(KinsWathe.MOD_ID, "kidnapper"),
-            new Color(88, 90, 35).getRGB(),
             false,
             true,
             Role.MoodType.FAKE,
@@ -143,7 +121,6 @@ public class KinsWatheRoles {
             WatheRoles.CIVILIAN.getMaxSprintTime(),
             false
     ));
-
     /// 新增词条
     //富豪
     public static Modifier MAGNATE = registerModifier(new Modifier(
@@ -151,15 +128,6 @@ public class KinsWatheRoles {
             0xFFFF00,
             null,
             new ArrayList<>(rolesHavePassiveIncome()),
-            false,
-            false
-    ));
-    //任务大师
-    public static Modifier TASKMASTER = registerModifier(new Modifier(
-            Identifier.of(KinsWathe.MOD_ID, "taskmaster"),
-            0xFF3399,
-            null,
-            new ArrayList<>(rolesHaveTaskIncome()),
             false,
             false
     ));
@@ -218,7 +186,6 @@ public class KinsWatheRoles {
         roles.add(COOK);
         roles.add(DRUGMAKER);
         roles.add(HUNTER);
-        roles.add(KIDNAPPER);
         roles.add(PHYSICIAN);
         roles.add(TECHNICIAN);
         if (KinsWatheConfig.HANDLER.instance().HackerHasShop) roles.add(HACKER);
@@ -241,10 +208,8 @@ public class KinsWatheRoles {
         roles.add(WatheRoles.KILLER);
         roles.add(BODYMAKER);
         roles.add(COOK);
-        roles.add(DREAMER);
         roles.add(DRUGMAKER);
         roles.add(HUNTER);
-        roles.add(KIDNAPPER);
         if (KinsWatheConfig.HANDLER.instance().HackerHasShop) roles.add(HACKER);
         if (FabricLoader.getInstance().isModLoaded("noellesroles")) {
             roles.add(noellesrolesRoles("MIMIC"));
@@ -273,10 +238,9 @@ public class KinsWatheRoles {
     //新增杀手方中立身份
     public static void addKillerNeutralRoles() {
         KILLER_NEUTRAL_ROLES.add(HACKER);
+        /*
         if (FabricLoader.getInstance().isModLoaded("noellesroles")) {
-            KILLER_NEUTRAL_ROLES.add(DREAMER);
-            Harpymodloader.setRoleMaximum(DREAMER, 1);
-        }
+        }*/
     }
 
     /// 限制身份生成人数
@@ -316,18 +280,12 @@ public class KinsWatheRoles {
             ability.cooldown = KinsWatheConfig.HANDLER.instance().StartingCooldown * 20;
             GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.getWorld());
             PlayerShopComponent playerShop = PlayerShopComponent.KEY.get(player);
-            DreamerKillerComponent playerDreamer = DreamerKillerComponent.KEY.get(player);
             HackerPhoneComponent phone = HackerPhoneComponent.KEY.get(player);
             //阵营初始收入
             if (KinsWatheConfig.HANDLER.instance().EnableWatheModify) {
                 if (gameWorld.isInnocent(player)) playerShop.addToBalance(KinsWatheConfig.HANDLER.instance().InitialCivilianIncome);
                 if (!gameWorld.isInnocent(player) && !gameWorld.canUseKillerFeatures(player)) playerShop.addToBalance(KinsWatheConfig.HANDLER.instance().InitialNeutralIncome);
                 if (gameWorld.canUseKillerFeatures(player)) playerShop.addToBalance(KinsWatheConfig.HANDLER.instance().InitialKillerIncome - 100);
-            }
-            //梦者初始物品
-            if (role.equals(DREAMER)) {
-                player.giveItemStack(new ItemStack(KinsWatheItems.DREAM_IMPRINT, KinsWatheConfig.HANDLER.instance().DreamerInitialItemQuantity));
-                playerDreamer.setDreamerRequired();
             }
             //黑客初始物品
             if (role.equals(HACKER)) {
@@ -338,10 +296,6 @@ public class KinsWatheRoles {
                         serverPlayer.giveItemStack(phone.getPhone());
                     }
                 }
-            }
-            //绑匪初始物品
-            if (role.equals(KIDNAPPER)) {
-                player.giveItemStack(KinsWatheItems.KNOCKOUT_DRUG.getDefaultStack());
             }
             if (role.equals(COOK)) {
                 ArrayList<Item> cookFoods = new ArrayList<>(List.of(Items.APPLE, Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.GOLDEN_CARROT, Items.SWEET_BERRIES, Items.COOKED_SALMON, Items.COOKED_MUTTON, Items.PUMPKIN_PIE));

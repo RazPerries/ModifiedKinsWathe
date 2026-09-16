@@ -12,13 +12,13 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.BsXinQin.kinswathe.KinsWathe;
-import org.BsXinQin.kinswathe.KinsWatheRoles;
 import org.jetbrains.annotations.NotNull;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
 import org.ladysnake.cca.api.v3.component.tick.ServerTickingComponent;
 
+import java.awt.*;
 import java.util.Set;
 import java.util.UUID;
 
@@ -88,7 +88,7 @@ public class KidnapperComponent implements AutoSyncedComponent, ServerTickingCom
         if (this.controllerUUID == null) return;
         PlayerEntity controller = this.player.getWorld().getPlayerByUuid(this.controllerUUID);
         if (controller != null && this.controlTicks / 20 >= 0) {
-            controller.sendMessage(Text.translatable("tip.kinswathe.kidnapper.timeleft", this.controlTicks / 20).withColor(KinsWatheRoles.KIDNAPPER.color()), true);
+            controller.sendMessage(Text.translatable("tip.kinswathe.kidnapper.timeleft", this.controlTicks / 20).withColor(Color.BLUE.getRGB()), true);
             if (this.controlTicks == 1) releaseControlTip();
         }
     }
@@ -97,7 +97,7 @@ public class KidnapperComponent implements AutoSyncedComponent, ServerTickingCom
         if (this.controllerUUID == null) return;
         PlayerEntity controller = this.player.getWorld().getPlayerByUuid(this.controllerUUID);
         if (controller != null) {
-            controller.sendMessage(Text.translatable("tip.kinswathe.kidnapper.release").withColor(KinsWatheRoles.KIDNAPPER.color()), true);
+            controller.sendMessage(Text.translatable("tip.kinswathe.kidnapper.release").withColor(Color.BLUE.getRGB()), true);
             controller.playSoundToPlayer(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, SoundCategory.PLAYERS, 1.0f, 1.0f);
         }
     }
