@@ -140,6 +140,7 @@ public class KinsWatheShops {
             if (item == WatheItems.NOTE) player.giveItemStack((new ItemStack(WatheItems.NOTE, 4)));
             else if (item == WatheItems.BLACKOUT) PlayerShopComponent.useBlackout(player);
             else if (item == WatheItems.PSYCHO_MODE) PlayerShopComponent.usePsychoMode(player);
+            else if (item == WatheItems.TRASH_ITEM) PlayerShopComponent.useTrash(player);
             else if (item == KinsWatheItems.ICON_WEAPON_COOLDOWN_REFRESH) HackerComponent.refreshWeaponCooldown(player);
             else if (item == KinsWatheItems.ICON_ABILITY_COOLDOWN_REFRESH) HackerComponent.refreshAbilityCooldown(player);
             else if (item == KinsWatheItems.ICON_POTION_EFFECT_REFRESH) HackerComponent.refreshPotionEffect(player);
