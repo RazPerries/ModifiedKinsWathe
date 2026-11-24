@@ -27,7 +27,6 @@ import org.BsXinQin.kinswathe.packet.items.HuntingKnifeC2SPacket;
 import org.BsXinQin.kinswathe.packet.items.PanC2SPacket;
 import org.BsXinQin.kinswathe.packet.roles.BodymakerC2SPacket;
 import org.BsXinQin.kinswathe.roles.cook.CookComponent;
-import org.BsXinQin.kinswathe.roles.dreamer.DreamerComponent;
 import org.BsXinQin.kinswathe.roles.hacker.HackerComponent;
 import org.BsXinQin.kinswathe.roles.hacker.HackerPhoneComponent;
 import org.BsXinQin.kinswathe.roles.hunter.HunterComponent;
@@ -145,7 +144,6 @@ public class KinsWatheGameSettings {
     public static void registerEvents() {
         //死亡事件
         AllowPlayerDeath.EVENT.register(((player, killer, identifier) -> {
-            DreamerComponent playerDream = DreamerComponent.KEY.get(player);
             PlayerPoisonComponent.KEY.get(player).reset();
             //安全时间死亡事件
             if (GameSafeComponent.KEY.get(player.getWorld()).isSafe()) {
@@ -158,12 +156,6 @@ public class KinsWatheGameSettings {
                     player.playSound(SoundEvents.ENTITY_ITEM_BREAK, 1.0f, 1.0f);
                     return false;
                 }
-            }
-            //梦者死亡事件
-            if (playerDream.dreamArmor > 0) {
-                playerDream.teleportToDreamer();
-                playerDream.reset();
-                return false;
             }
             return true;
         }));
@@ -180,7 +172,6 @@ public class KinsWatheGameSettings {
             PlayerEffectComponent.KEY.get(player).reset();
             AbilityPlayerComponent.KEY.get(player).reset();
             CookComponent.KEY.get(player).reset();
-            DreamerComponent.KEY.get(player).reset();
             HackerComponent.KEY.get(player).reset();
             HackerPhoneComponent.KEY.get(player).reset();
             HunterComponent.KEY.get(player).reset();

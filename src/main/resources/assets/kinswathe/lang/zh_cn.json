@@ -15,13 +15,6 @@
   "announcement.role.kinswathe.cook": "厨师",
   "announcement.goals.kinswathe.cook": "透过墙壁看见吃过东西的玩家！",
 
-  "announcement.role.kinswathe.dreamer": "梦者",
-  "announcement.goals.kinswathe.dreamer": "让你的世界变得不可思议！",
-  "tip.kinswathe.dreamer.imprint": "%s 与你烙下了印记",
-  "tip.kinswathe.dreamer.disconnect": "烙印之人似乎与你而去了...",
-  "tip.kinswathe.dreamer.counts": "已服用幻觉试剂的玩家 %s/%s",
-  "tip.kinswathe.dreamer.fake_poisoned": "有人陷入了幻觉",
-
   "announcement.role.kinswathe.drugmaker": "制毒师",
   "announcement.goals.kinswathe.drugmaker": "用毒药征服所有人！",
 
@@ -43,9 +36,6 @@
   "announcement.role.kinswathe.hunter": "追猎者",
   "announcement.goals.kinswathe.hunter": "尽情享受你的猎物！",
 
-  "announcement.role.kinswathe.kidnapper": "绑匪",
-  "announcement.goals.kinswathe.kidnapper": "将乘客绑架到隐蔽的角落。",
-  "tip.kinswathe.kidnapper.daze_failed": "它似乎无法被迷晕...",
   "tip.kinswathe.kidnapper.warning": "你正在被绑匪劫持！",
   "tip.kinswathe.kidnapper.timeleft": "剩余劫持时间：%s 秒",
   "tip.kinswathe.kidnapper.release": "劫持已结束",
@@ -126,10 +116,6 @@
   "guidebook.role.title.kinswathe:cook": "颠勺大师",
   "guidebook.role.description.kinswathe:cook": "列车上最受欢迎的人，毕竟谁不想在旅途中吃上一口热乎的呢？\n\n平底锅不仅能用来烹饪，危急时刻还能当做武器击晕敌人。甚至，它能够用来挡子弹！\n\n每当有乘客食用食物时，厨师能够短暂地看到他们的位置，毕竟没人能逃过厨师的注视。\n\n记住，厨师只是个普通人，别拿着平底锅去追杀手...",
 
-  "guidebook.role.kinswathe:dreamer": "梦者",
-  "guidebook.role.title.kinswathe:dreamer": "虚幻编织者",
-  "guidebook.role.description.kinswathe:dreamer": "梦者是一位为杀手组织服务的角色，他游走于现实与虚幻之间。\n\n初始携带梦之印记，可以对目标使用，使其额外承受一次攻击。\n\n当被印记标记的目标受到伤害时，会立即传送回梦者身边，并为梦者添加一次服用幻觉试剂的非杀手玩家数量的计数。\n\n需要服用幻觉试剂的非杀手玩家数量为总玩家数的四分之一，当有足够的非杀手玩家服用幻觉试剂后，梦者的身份转变为杀手。\n\n对梦者而言，现实只是一场可以被改写的梦。",
-
   "guidebook.role.kinswathe:drugmaker": "制毒师",
   "guidebook.role.title.kinswathe:drugmaker": "致命配方",
   "guidebook.role.description.kinswathe:drugmaker": "制毒师是杀手中最擅长用毒的存在，他享受着猎物中毒后挣扎的每一秒，他只会在人数足够时被派去辅助杀手。\n\n制毒师能够看到真正中毒的玩家——毕竟那是他的杰作。每当有玩家中毒，他都能获得一笔金币作为回报。\n\n在商店中可以购买毒液注射器和吹矢，这是两种截然不同的下毒方式。\n\n对于制毒师来说，死亡只是一剂药方的事。",
@@ -141,10 +127,6 @@
   "guidebook.role.kinswathe:hunter": "追猎者",
   "guidebook.role.title.kinswathe:hunter": "猎杀时刻",
   "guidebook.role.description.kinswathe:hunter": "天生的追逐者，追猎者十分享受猎物被追的感觉！\n\n追猎者在冲刺时如果持刀蓄力，移动速度会大幅提升。商店中可以购买猎刀——拥有更持久的蓄力时间，但是停止蓄力时会立即冷却。\n\n追猎者可以使用能力瞬间刷新背包内所有刀的冷却时间，这令他有了恐怖的连杀能力。\n\n逃跑只会激起他更强烈的狩猎欲望！",
-
-  "guidebook.role.kinswathe:kidnapper": "绑匪",
-  "guidebook.role.title.kinswathe:kidnapper": "黑暗交易",
-  "guidebook.role.description.kinswathe:kidnapper": "绑匪从不光明正大杀人，他更喜欢将猎物变成听话的傀儡。\n\n在商店中可以购买迷药，使用后可使目标陷入昏迷状态，并跟随绑匪移动。绑匪也会在登上列车前自带一个迷药，以备不时之需。\n\n如果绑匪亲自击杀昏迷中的目标将获得一笔额外的报酬。\n\n被迷药作用的目标将会黑屏，无法攻击或使用物品，也无法使用语音聊天——他们只能盲目地跟随，直到解除药效。不过，要是你有办法在这期间脱离足够远的距离，绑匪就拿你没办法了。\n\n没人知道绑匪把这些乘客带去了哪里，也没人想知道。",
 
   "guidebook.role.kinswathe:physician": "医师",
   "guidebook.role.title.kinswathe:physician": "白衣天使",
@@ -162,7 +144,4 @@
   "guidebook.role.title.kinswathe:magnate": "财富的宠儿",
   "guidebook.role.description.kinswathe:magnate": "富豪是列车上最不缺钱的，他的口袋里永远装着花不完的金币。\n\n富豪的被动收入是其他角色的两倍。",
 
-  "guidebook.role.kinswathe:taskmaster": "任务大师",
-  "guidebook.role.title.kinswathe:taskmaster": "多劳多得",
-  "guidebook.role.description.kinswathe:taskmaster": "付出就有回报，任务大师的收入都变得与任务挂钩。\n\n如果任务大师是杀手阵营，则每完成一项任务可获得 50 枚金币。\n\n而如果是非杀手阵营，则每完成一项任务后，收入将额外增加 25 枚金币。"
 }

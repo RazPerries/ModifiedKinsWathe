@@ -136,16 +136,7 @@
   - If distance between Kidnapper and dazed player exceeds 5 blocks, the player will be lifted
 
 
-## New Neutrals
-
-- Dreamer
-  - Generates successfully when Nolle's Roles was loaded
-  - Killer side neutral role
-  - Initially equip with Dream Imprint
-  - Dream Imprint can imprint target and protects it one extra hit of life
-  - When imprinted target is damaged, it will teleport to user and give Dreamer a count to turn into killer
-  - Turn into killer based on the non-killer players who taking Delusion Vial
-  - The number of non-killer players taking Delusion Vial is one-fourth of the total number of players
+## New Neutrals`
 
 - Hacker
   - Killer side neutral role
@@ -156,25 +147,11 @@
   - Staring at a civilian for enough time to crack role and send it to every Phone, and get coins
   - Can purchase killer side powerful auxiliary props in shop
 
-- Licensed Villain
-  - Limit on the number of players that can be generated
-  - Requires killing all players to win
-  - Game does not end when all civilians or killers are dead
-  - Has 15 seconds of sprint time
-  - Initially equip with Lockpick
-  - Can purchase Revolver in shop and have no backfire effect
-
-
 ## New Modifiers
 
 - Magnate
   - Only generates on roles with passive income
   - Double passive income
-
-- Taskmaster
-  - Only generates on roles with task income
-  - Killer roles receive 50 coins after completing tasks
-  - Non-killer roles receive an additional 25 income after completing tasksl
 
 ## Config Settings
 

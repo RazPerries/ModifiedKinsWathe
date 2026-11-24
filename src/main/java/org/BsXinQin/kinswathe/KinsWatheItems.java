@@ -26,11 +26,6 @@ public class KinsWatheItems {
             new CaptureDeviceItem(new Item.Settings().maxCount(1)),
             "capture_device"
     );
-    //梦之印记
-    public static final Item DREAM_IMPRINT = registerItem(
-            new DreamImprintItem(new Item.Settings().maxCount(4)),
-            "dream_imprint"
-    );
     //猎刀
     public static final Item HUNTING_KNIFE = registerItem(
             new HuntingKnifeItem(new Item.Settings().maxCount(1)),
@@ -117,14 +112,14 @@ public class KinsWatheItems {
     /// 添加物品冷却
     public static void addItemCooldowns() {
         //物品冷却
-        GameConstants.ITEM_COOLDOWNS.put(BLOWGUN, GameConstants.getInTicks(0,50));
+        GameConstants.ITEM_COOLDOWNS.put(BLOWGUN, GameConstants.getInTicks(0,30));
         GameConstants.ITEM_COOLDOWNS.put(CAPTURE_DEVICE, GameConstants.getInTicks(1,0));
         GameConstants.ITEM_COOLDOWNS.put(HUNTING_KNIFE, GameConstants.getInTicks(0,40));
         GameConstants.ITEM_COOLDOWNS.put(KNOCKOUT_DRUG, GameConstants.getInTicks(0,60));
         GameConstants.ITEM_COOLDOWNS.put(MEDICAL_KIT, GameConstants.getInTicks(0,60));
         GameConstants.ITEM_COOLDOWNS.put(PAN, GameConstants.getInTicks(0,50));
         GameConstants.ITEM_COOLDOWNS.put(PILL, GameConstants.getInTicks(0,60));
-        GameConstants.ITEM_COOLDOWNS.put(POISON_INJECTOR, GameConstants.getInTicks(0,50));
+        GameConstants.ITEM_COOLDOWNS.put(POISON_INJECTOR, GameConstants.getInTicks(0,30));
         GameConstants.ITEM_COOLDOWNS.put(SULFURIC_ACID_BARREL, GameConstants.getInTicks(1,0));
         GameConstants.ITEM_COOLDOWNS.put(WRENCH, GameConstants.getInTicks(2,0));
         //图标冷却
@@ -139,7 +134,6 @@ public class KinsWatheItems {
         ItemGroupEvents.modifyEntriesEvent(WatheItems.EQUIPMENT_GROUP).register(entries -> {
             entries.add(BLOWGUN);
             entries.add(CAPTURE_DEVICE);
-            entries.add(DREAM_IMPRINT);
             entries.add(HUNTING_KNIFE);
             entries.add(KNOCKOUT_DRUG);
             entries.add(MEDICAL_KIT);

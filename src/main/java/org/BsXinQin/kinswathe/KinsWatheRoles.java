@@ -129,7 +129,7 @@ public class KinsWatheRoles {
             null,
             new ArrayList<>(rolesHavePassiveIncome()),
             false,
-            false
+            true
     ));
 
     /// 注册方法
@@ -163,6 +163,14 @@ public class KinsWatheRoles {
         } catch (NoSuchFieldException | ClassNotFoundException | IllegalAccessException ignored) {}
         return null;
     }
+    public static Role starryexpressRoles(@NotNull String role) {
+        try {
+            Class<?> roleClass = Class.forName("org.aussiebox.starexpress.StarryExpressRoles");
+            Field roleField = roleClass.getField(role);
+            return (Role) roleField.get(null);
+        } catch (NoSuchFieldException | ClassNotFoundException | IllegalAccessException ignored) {}
+        return null;
+    }
     public static boolean noellesrolesKillerSidedNeutrals(@NotNull Object role) {
         try {
             Class<?> noellesrolesClass = Class.forName("org.agmas.noellesroles.Noellesroles");
@@ -178,48 +186,23 @@ public class KinsWatheRoles {
         return FabricLoader.getInstance().isModLoaded("noellesroles") && gameWorld.getRole(player) != null && (KinsWatheRoles.noellesrolesKillerSidedNeutrals(gameWorld.getRole(player)) || gameWorld.isRole(player, noellesrolesRoles("MIMIC")));
     }
 
-    /// 添加有任务收入的身份
-    public static List<Role> rolesHaveTaskIncome() {
-        List<Role> roles = new ArrayList<>();
-        roles.add(WatheRoles.KILLER);
-        roles.add(BODYMAKER);
-        roles.add(COOK);
-        roles.add(DRUGMAKER);
-        roles.add(HUNTER);
-        roles.add(PHYSICIAN);
-        roles.add(TECHNICIAN);
-        if (KinsWatheConfig.HANDLER.instance().HackerHasShop) roles.add(HACKER);
-        if (FabricLoader.getInstance().isModLoaded("noellesroles")) {
-            roles.add(noellesrolesRoles("PHANTOM"));
-            roles.add(noellesrolesRoles("SWAPPER"));
-            roles.add(noellesrolesRoles("TRAPPER"));
-            roles.add(noellesrolesRoles("RECALLER"));
-            roles.add(noellesrolesRoles("BARTENDER"));
-            roles.add(noellesrolesRoles("MORPHLING"));
-            roles.add(noellesrolesRoles("NOISEMAKER"));
-            roles.add(noellesrolesRoles("THE_INSANE_DAMNED_PARANOID_KILLER_OF_DOOM_DEATH_DESTRUCTION_AND_WAFFLES"));
-        }
-        return List.copyOf(roles);
-    }
-
     /// 添加有被动收入的身份
     public static List<Role> rolesHavePassiveIncome() {
         List<Role> roles = new ArrayList<>();
-        roles.add(WatheRoles.KILLER);
-        roles.add(BODYMAKER);
+        roles.add(PHYSICIAN);
         roles.add(COOK);
-        roles.add(DRUGMAKER);
-        roles.add(HUNTER);
-        if (KinsWatheConfig.HANDLER.instance().HackerHasShop) roles.add(HACKER);
+        roles.add(TECHNICIAN);
+        roles.add(ROBOT);
         if (FabricLoader.getInstance().isModLoaded("noellesroles")) {
-            roles.add(noellesrolesRoles("MIMIC"));
-            roles.add(noellesrolesRoles("JESTER"));
-            roles.add(noellesrolesRoles("PHANTOM"));
+            roles.add(noellesrolesRoles("BARTENDER"));
+            roles.add(noellesrolesRoles("RECALLER"));
             roles.add(noellesrolesRoles("SWAPPER"));
-            roles.add(noellesrolesRoles("MORPHLING"));
             roles.add(noellesrolesRoles("NOISEMAKER"));
-            roles.add(noellesrolesRoles("EXECUTIONER"));
-            roles.add(noellesrolesRoles("THE_INSANE_DAMNED_PARANOID_KILLER_OF_DOOM_DEATH_DESTRUCTION_AND_WAFFLES"));
+            roles.add(noellesrolesRoles("VOODOO"));
+            roles.add(noellesrolesRoles("TRAPPER"));
+        }
+        if (FabricLoader.getInstance().isModLoaded("starexpress")) {
+            roles.add(starryexpressRoles("STARSTRUCK"));
         }
         return List.copyOf(roles);
     }
