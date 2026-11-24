@@ -17,7 +17,7 @@ public class PhysicianHandPosMixin {
     @WrapOperation(method = "getArmPose", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/AbstractClientPlayerEntity;getStackInHand(Lnet/minecraft/util/Hand;)Lnet/minecraft/item/ItemStack;"))
     private static ItemStack hidePillHandPos(@NotNull AbstractClientPlayerEntity player, @NotNull Hand hand, @NotNull Operation<@NotNull ItemStack> original) {
         ItemStack stack = original.call(player, hand);
-        if (stack.isOf(KinsWatheItems.PILL)) {
+        if (stack.isOf(KinsWatheItems.PILL) || stack.isOf(KinsWatheItems.POISON_INJECTOR) || stack.isOf(KinsWatheItems.WRENCH)) {
             return ItemStack.EMPTY;
         }
         return stack;

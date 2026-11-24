@@ -29,11 +29,11 @@ public class PoisonInjectorItem extends Item {
             PlayerPoisonComponent targetPoison = PlayerPoisonComponent.KEY.get(targetPlayer);
             if (targetPoison.poisonTicks > 0) {
                 GameFunctions.killPlayer(targetPlayer, true, player, GameConstants.DeathReasons.POISON);
-                player.playSoundToPlayer(SoundEvents.ENTITY_SPIDER_STEP, SoundCategory.PLAYERS, 1.0f, 1.0f);
+                player.playSoundToPlayer(SoundEvents.ENTITY_SPIDER_STEP, SoundCategory.PLAYERS, 0.5f, 1.0f);
             } else {
                 int poisonTicks = PlayerPoisonComponent.clampTime.getLeft() + random.nextInt(PlayerPoisonComponent.clampTime.getRight() - PlayerPoisonComponent.clampTime.getLeft());
                 targetPoison.setPoisonTicks(poisonTicks, player.getUuid());
-                player.playSoundToPlayer(SoundEvents.ENTITY_SPIDER_DEATH, SoundCategory.PLAYERS, 1.0f, 1.0f);
+                player.playSoundToPlayer(SoundEvents.ENTITY_SPIDER_DEATH, SoundCategory.PLAYERS, 0.5f, 1.0f);
             }
             player.getStackInHand(hand).decrementUnlessCreative(1, player);
             return ActionResult.SUCCESS;

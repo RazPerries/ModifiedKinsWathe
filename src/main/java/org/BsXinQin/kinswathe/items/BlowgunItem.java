@@ -27,7 +27,7 @@ public class BlowgunItem extends Item {
         ItemStack stack = player.getStackInHand(hand);
         if (player.getItemCooldownManager().isCoolingDown(this)) return TypedActionResult.fail(stack);
         KinsWatheItems.setItemAfterUsing(player, KinsWatheItems.BLOWGUN, null);
-        player.playSound(SoundEvents.ENTITY_PUFFER_FISH_BLOW_OUT, 0.5f, 1.5f);
+        player.playSound(SoundEvents.ENTITY_PUFFER_FISH_BLOW_OUT, 0.03f, 1.5f);
         if (world.isClient) {
             HitResult hitResult = ProjectileUtil.getCollision(player, entity -> entity instanceof @NotNull PlayerEntity target && GameFunctions.isPlayerAliveAndSurvival(target), 15.0F);
             if (hitResult instanceof @NotNull EntityHitResult entityHitResult) {
