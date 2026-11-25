@@ -74,12 +74,16 @@ public class KinsWatheShops {
     public static List<ShopEntry> getDrugmakerShop(@NotNull World world) {
         return Util.make(new ArrayList<>(), (entries) -> {
             entries.addAll(GameConstants.SHOP_ENTRIES);
-            entries.remove(7);
-            entries.remove(6);
+            for (ShopEntry entry : entries) {
+                if (entry.stack().isOf(WatheItems.POISON_VIAL)) {
+                    entries.set(entries.indexOf(entry), new ShopEntry(WatheItems.POISON_VIAL.getDefaultStack(), 50, ShopEntry.Type.POISON));
+                }
+                if (entry.stack().isOf(WatheItems.SCORPION)) {
+                    entries.set(entries.indexOf(entry), new ShopEntry(WatheItems.SCORPION.getDefaultStack(), 25, ShopEntry.Type.POISON));
+                }
+            }
             entries.addFirst(new ShopEntry(KinsWatheItems.POISON_INJECTOR.getDefaultStack(), 75, ShopEntry.Type.POISON));
             entries.addFirst(new ShopEntry(KinsWatheItems.BLOWGUN.getDefaultStack(), 200, ShopEntry.Type.POISON));
-            entries.addLast(new ShopEntry(WatheItems.POISON_VIAL.getDefaultStack(), 50, ShopEntry.Type.POISON));
-            entries.addLast(new ShopEntry(WatheItems.SCORPION.getDefaultStack(), 25, ShopEntry.Type.POISON));
         });
     }
     //黑客商店
@@ -99,8 +103,7 @@ public class KinsWatheShops {
     public static List<ShopEntry> getHunterShop(@NotNull World world) {
         return Util.make(new ArrayList<>(), (entries) -> {
             entries.addAll(GameConstants.SHOP_ENTRIES);
-            entries.removeFirst();
-            entries.removeFirst();
+            entries.removeIf(entry -> entry.stack().isOf(WatheItems.CEREMONIAL_DAGGER) || entry.stack().isOf(WatheItems.KNIFE));
             entries.addFirst(new ShopEntry(KinsWatheItems.HUNTING_KNIFE.getDefaultStack(), getItemPrice("HUNTING_KNIFE", 75), ShopEntry.Type.WEAPON));
         });
     }
