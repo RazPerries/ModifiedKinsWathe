@@ -57,7 +57,7 @@
   "announcement.modifier.kinswathe.magnate": "Magnate",
 
   "item.kinswathe.blowgun": "Blowgun",
-  "item.kinswathe.blowgun.tooltip": "Point + Use at a player to poison them\nMakes a muzzled noise when shot\n50s CD | Single-Use | Visible (Evil Item)",
+  "item.kinswathe.blowgun.tooltip": "Point + Use at a player to poison them\nMakes a muzzled noise when shot\n30s CD | Single-Use | Visible (Evil Item)",
 
   "item.kinswathe.capture_device": "Capture Device",
   "item.kinswathe.capture_device.tooltip": "Right-click to place down on floors\nTrap passing player and inform the user\nCapture Device will automatically disappear after a period of time\nInvisible to other players, both placed and in hand\n1 minute cooldown\nPlanned to be completely reworked. ETA is unknown",
@@ -84,7 +84,7 @@
   "item.kinswathe.pill.tooltip": "Use on a player to cleanse their poison\nSneak + Use to apply to yourself\nIs used regardless of their or your poison status\n60s CD | Single-Use | Concealed",
 
   "item.kinswathe.poison_injector": "Poison Injector",
-  "item.kinswathe.poison_injector.tooltip": "Use on a player to poison them\nKills the player if they're already poisoned\n50s CD | Single-Use | Concealed",
+  "item.kinswathe.poison_injector.tooltip": "Use on a player to poison them\nKills the player if they're already poisoned\n30s CD | Single-Use | Concealed",
 
   "item.kinswathe.sulfuric_acid_barrel": "Sulfuric Acid Barrel",
   "item.kinswathe.sulfuric_acid_barrel.tooltip": "Use on a dead player to dissolve them\n1min CD | Unlimited | Visible (Evil Item)",
