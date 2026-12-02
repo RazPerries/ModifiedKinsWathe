@@ -33,10 +33,10 @@ public record BlowgunC2SPacket(int target) implements CustomPayload {
             if (targetPoison.poisonTicks > 0) {
                 int reduction = random.nextInt(200) + 100;
                 int poisonTicks = Math.max(0, targetPoison.poisonTicks - reduction);
-                targetPoison.setPoisonTicks(poisonTicks, player.getUuid());
+                targetPoison.setPoisonTicks(poisonTicks, player.getUuid(), false);
             } else {
                 int poisonTicks = PlayerPoisonComponent.clampTime.getLeft() + random.nextInt(PlayerPoisonComponent.clampTime.getRight() - PlayerPoisonComponent.clampTime.getLeft());
-                targetPoison.setPoisonTicks(poisonTicks, player.getUuid());
+                targetPoison.setPoisonTicks(poisonTicks, player.getUuid(), false);
             }
         }
     }

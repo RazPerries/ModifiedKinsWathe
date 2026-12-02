@@ -20,8 +20,6 @@ import java.util.UUID;
 @Mixin(WatheClient.class)
 public abstract class DrugmakerInstinctMixin {
 
-    @Unique private static final UUID DELUSION_MARKER = UUID.fromString("00000000-0000-0000-dead-c0de00000000");
-
     @Inject(method = "getInstinctHighlight", at = @At("HEAD"), cancellable = true)
     private static void getInstinctHighlight(@NotNull Entity target, @NotNull CallbackInfoReturnable<Integer> cir) {
         if (MinecraftClient.getInstance().player == null) return;
@@ -29,8 +27,13 @@ public abstract class DrugmakerInstinctMixin {
         if (target instanceof @NotNull PlayerEntity targetPlayer) {
             if (GameFunctions.isPlayerAliveAndSurvival(targetPlayer)) {
                 PlayerPoisonComponent targetPoison = PlayerPoisonComponent.KEY.get(targetPlayer);
-                if (gameWorld.isRole(MinecraftClient.getInstance().player, KinsWatheRoles.DRUGMAKER) && WatheClient.isPlayerAliveAndInSurvival() && !WatheClient.isInstinctEnabled() && targetPoison.poisonTicks > 0 && !(targetPoison.poisoner != null && targetPoison.poisoner.equals(DELUSION_MARKER))) {
-                    cir.setReturnValue(KinsWatheRoles.DRUGMAKER.color());
+                if (gameWorld.isRole(MinecraftClient.getInstance().player, KinsWatheRoles.DRUGMAKER) && WatheClient.isPlayerAliveAndInSurvival()
+                        && !WatheClient.isInstinctEnabled() && targetPoison.poisonTicks > 0 && targetPoison.poisoner != null) {
+                    if (targetPoison.isFakePoison) {
+                        cir.setReturnValue(0xFE90FF);
+                    } else {
+                        cir.setReturnValue(0x8700CF);
+                    }
                 }
             }
         }

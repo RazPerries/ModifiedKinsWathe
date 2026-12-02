@@ -15,8 +15,6 @@
     "host.PlayerEffectMixin",
     "host.SprintTimeFixMixin",
     "modifiers.magnate.MagnatePassiveIncomeMixin",
-    "noellesroles.framing.DelusionVialApplyMixin",
-    "noellesroles.framing.DoNotApplyFakePoisonMixin",
     "roles.cook.CookFinishEatMixin",
     "roles.cook.CookShopMixin",
     "roles.drugmaker.DrugmakerShopMixin",

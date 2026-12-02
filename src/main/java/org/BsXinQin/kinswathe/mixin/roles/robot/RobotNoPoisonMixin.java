@@ -22,7 +22,7 @@ public class RobotNoPoisonMixin {
     @Shadow @Final @NotNull private PlayerEntity player;
 
     @Inject(method = "setPoisonTicks", at = @At("HEAD"), cancellable = true)
-    private void noRobotPoison(int ticks, UUID poisoner, @NotNull CallbackInfo ci) {
+    private void noRobotPoison(int ticks, UUID poisoner, boolean isFakePoison, @NotNull CallbackInfo ci) {
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(this.player.getWorld());
         if (gameWorld.isRole(this.player, KinsWatheRoles.ROBOT)) {
             RobotComponent robotComponent = RobotComponent.KEY.get(player);
