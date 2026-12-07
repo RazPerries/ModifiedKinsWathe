@@ -27,7 +27,7 @@ public abstract class HunterSprintMixin extends LivingEntity {
             ItemStack stack = player.getActiveItem();
             Item item = stack.getItem();
             if (item.getUseAction(stack) == UseAction.SPEAR && player.isSprinting()) {
-                return 0.15f;
+                return Math.max(original + 0.08f, 0);
             }
         }
         return original;
