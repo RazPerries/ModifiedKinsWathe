@@ -50,7 +50,6 @@
 
   "announcement.role.kinswathe.technician": "Technician",
   "announcement.goals.kinswathe.technician": "Use technology to solve problems!",
-  "tip.kinswathe.technician.captured": "%s was captured",
   "item.kinswathe.icon_power_restoration": "Power Restoration",
   "item.kinswathe.icon_power_restoration.tooltip": "Instantly end blackout effect\nActivated instantly on purchase, 3 minutes cooldown",
 
@@ -59,11 +58,8 @@
   "item.kinswathe.blowgun": "Blowgun",
   "item.kinswathe.blowgun.tooltip": "Point + Use at a player to poison them\nMakes a muzzled noise when shot\n30s CD | Single-Use | Visible (Evil Item)",
 
-  "item.kinswathe.capture_device": "Capture Device",
-  "item.kinswathe.capture_device.tooltip": "Right-click to place down on floors\nTrap passing player and inform the user\nCapture Device will automatically disappear after a period of time\nInvisible to other players, both placed and in hand\n1 minute cooldown\nPlanned to be completely reworked. ETA is unknown",
-
-  "item.kinswathe.dream_imprint": "Dream Imprint",
-  "item.kinswathe.dream_imprint.tooltip": "Use on a player to protect one extra hit of life\nTarget will teleport to user if it dies and give a delusion count\nSingle use\nCurrently Unused and probably won't be at all",
+  "item.kinswathe.capture_device": "Slowness Mine",
+  "item.kinswathe.capture_device.tooltip": "Use on the floor to slow a player who passes it. Can be configured against a specific player\nUse on a player for Specific Activation. Sneak + use on air to clear player specific activation\nHas an arming time of 3s that can be seen by Evils\nBoth Innocents and Evils can see this trap up to 1.5 blocks away\nIf it is Selective Activation then it is only visible to the specified player\n10 CD | Single-Use | Concealed",
 
   "item.kinswathe.hunting_knife": "Hunting Knife",
   "item.kinswathe.hunting_knife.tooltip": "Hold + Release to stab a player. Can always attack to knock players back (no cooldown)\nKnife Variant: Has longer holding-time (up to 10s)\nGoes on cooldown if you sprint while holding down (CD is based on sprinting time)\n40s CD (<1-20s CD sprint penalty) | Unlimited | Visible (Evil Item)",

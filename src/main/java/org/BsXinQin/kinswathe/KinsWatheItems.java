@@ -113,7 +113,7 @@ public class KinsWatheItems {
     public static void addItemCooldowns() {
         //物品冷却
         GameConstants.ITEM_COOLDOWNS.put(BLOWGUN, GameConstants.getInTicks(0,30));
-        GameConstants.ITEM_COOLDOWNS.put(CAPTURE_DEVICE, GameConstants.getInTicks(1,0));
+        GameConstants.ITEM_COOLDOWNS.put(CAPTURE_DEVICE, GameConstants.getInTicks(0,10));
         GameConstants.ITEM_COOLDOWNS.put(HUNTING_KNIFE, GameConstants.getInTicks(0,40));
         GameConstants.ITEM_COOLDOWNS.put(KNOCKOUT_DRUG, GameConstants.getInTicks(0,60));
         GameConstants.ITEM_COOLDOWNS.put(MEDICAL_KIT, GameConstants.getInTicks(0,60));

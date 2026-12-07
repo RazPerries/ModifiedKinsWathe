@@ -97,6 +97,7 @@ public class KinsWatheInitializeClient {
         //注册物品额外材质
         ItemExtraModel.registerExtraModel(KinsWatheItems.PHONE);
         ItemExtraModel.registerExtraModel(KinsWatheItems.POISON_INJECTOR);
+        ItemExtraModel.registerExtraModel(KinsWatheItems.CAPTURE_DEVICE);
     }
 
     public static void init() {

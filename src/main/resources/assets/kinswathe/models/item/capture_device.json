@@ -2,5 +2,13 @@
 	"parent": "item/generated",
 	"textures": {
 		"layer0": "kinswathe:item/capture_device"
-	}
+	},
+	"overrides": [
+		{
+			"predicate": {
+				"kinswathe:tracked_player": 1.0
+			},
+			"model": "kinswathe:item/capture_device_selective"
+		}
+	]
 }
