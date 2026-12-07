@@ -113,7 +113,7 @@
 
   "guidebook.role.kinswathe:drugmaker": "Drugmaker",
   "guidebook.role.title.kinswathe:drugmaker": "JESSE! WE NEED TO COOK",
-  "guidebook.role.description.kinswathe:drugmaker": "An expert in poisons and fabrication of poison weaponry.\n\n - Can see poisoned players even without instinct.\n\n - Has cheaper access to poison vials and scorpions.\n\n - Has unique access to the poison injector and blowgun.\n\n - Cannot spawn in unless there is 1 other killer.\n\nPoison Injector Item (80 coins)\n\n - Can be used to directly poison a player upon right-clicking them.\n\n - If the person is already poisoned, then it will kill them instead. \n\n - 1 time use, has a cooldown of 60s.\n\nBlowgun (180 coins)\n\n - A ranged way to poison a player.\n\n - Makes noise when used and is visible to other players.\n\n - 1 time use, has a cooldown of 60s.",
+  "guidebook.role.description.kinswathe:drugmaker": "An expert in poisons and fabrication of poison weaponry.\n\n - Can see poisoned players even without instinct.\n\n - Has cheaper access to poison vials and scorpions.\n\n - Has unique access to the poison injector and blowgun.\n\n - Cannot spawn in unless there is 1 other killer.\n\nPoison Injector Item (50 coins)\n\n - Can be used to directly poison a player upon right-clicking them.\n\n - If the person is already poisoned, then it will kill them instead. \n\n - 1 time use, has a cooldown of 60s.\n\nBlowgun (150 coins)\n\n - A ranged way to poison a player.\n\n - Makes noise when used and is visible to other players.\n\n - 1 time use, has a cooldown of 60s.",
 
   "guidebook.role.kinswathe:hacker": "Hacker (DISABLED)",
   "guidebook.role.title.kinswathe:hacker": "TBD",
@@ -135,7 +135,7 @@
   "guidebook.role.title.kinswathe:technician": "TBD",
   "guidebook.role.description.kinswathe:technician": "A very interesting and OP role. However, it becomes boring if stripped of it's OPness. Needs to be reworked with major considerations.",
 
-  "guidebook.role.kinswathe:magnate": "Magnate (DISABLED)",
-  "guidebook.role.title.kinswathe:magnate": "Why",
-  "guidebook.role.description.kinswathe:magnate": "An unnecessary modifier. However, it does have a use when converted to Innocents only."
+  "guidebook.role.kinswathe:magnate": "Magnate",
+  "guidebook.role.title.kinswathe:magnate": "Hello! I like Money",
+  "guidebook.role.description.kinswathe:magnate": "Gives 5 coins every coin cycle.\n\n - If the player already generates coins, then gives 5 more.\n\n - Can only be given to Innocents that can gain coins. Can be stolen by Graverobber."
 }

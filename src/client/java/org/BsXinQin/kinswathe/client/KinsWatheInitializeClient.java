@@ -2,6 +2,7 @@ package org.BsXinQin.kinswathe.client;
 
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.client.util.WatheItemTooltips;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -11,14 +12,11 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.registry.Registries;
-import net.minecraft.util.Identifier;
 import org.BsXinQin.kinswathe.KinsWathe;
 import org.BsXinQin.kinswathe.KinsWatheEntities;
 import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.BsXinQin.kinswathe.KinsWatheRoles;
 import org.BsXinQin.kinswathe.client.items.ItemExtraModel;
-import org.BsXinQin.kinswathe.client.items.ItemToolTip;
 import org.BsXinQin.kinswathe.client.roles.technician.CaptureDeviceEntityRenderer;
 import org.BsXinQin.kinswathe.packet.host.AbilityC2SPacket;
 import org.agmas.noellesroles.client.NoellesrolesClient;
@@ -74,25 +72,35 @@ public class KinsWatheInitializeClient {
     public static void addItemTipAndModel() {
         ItemTooltipCallback.EVENT.register(((itemStack, tooltipContext, tooltipType, list) -> {
             //添加KinsWathe物品描述
-            ItemToolTip.addItemtip(KinsWatheItems.BLOWGUN, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.CAPTURE_DEVICE, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.HUNTING_KNIFE, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.KNOCKOUT_DRUG, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.MEDICAL_KIT, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.PAN, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.PILL, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.POISON_INJECTOR, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.SULFURIC_ACID_BARREL, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.WRENCH, itemStack, list);
-            //添加NoellreRoles物品冷却描述
-            if (FabricLoader.getInstance().isModLoaded("noellesroles")) {
-                ItemToolTip.addCooldowntip(Registries.ITEM.get(Identifier.of("noellesroles", "fake_revolver")), itemStack, list);
-            }
-            //添加图标描述
-            ItemToolTip.addItemtip(KinsWatheItems.ICON_ABILITY_COOLDOWN_REFRESH, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.ICON_POTION_EFFECT_REFRESH, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.ICON_POWER_RESTORATION, itemStack, list);
-            ItemToolTip.addItemtip(KinsWatheItems.ICON_WEAPON_COOLDOWN_REFRESH, itemStack, list);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.BLOWGUN, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.CAPTURE_DEVICE, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.HUNTING_KNIFE, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.KNOCKOUT_DRUG, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.MEDICAL_KIT, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.PAN, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.PILL, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.POISON_INJECTOR, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.SULFURIC_ACID_BARREL, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.WRENCH, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.ICON_ABILITY_COOLDOWN_REFRESH, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.ICON_POTION_EFFECT_REFRESH, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.ICON_POWER_RESTORATION, list, itemStack);
+            WatheItemTooltips.addCooldownText(KinsWatheItems.ICON_WEAPON_COOLDOWN_REFRESH, list, itemStack);
+
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.BLOWGUN, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.CAPTURE_DEVICE, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.HUNTING_KNIFE, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.KNOCKOUT_DRUG, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.MEDICAL_KIT, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.PAN, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.PILL, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.POISON_INJECTOR, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.SULFURIC_ACID_BARREL, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.WRENCH, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.ICON_ABILITY_COOLDOWN_REFRESH, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.ICON_POTION_EFFECT_REFRESH, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.ICON_POWER_RESTORATION, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(KinsWatheItems.ICON_WEAPON_COOLDOWN_REFRESH, itemStack, list);
         }));
         //注册物品额外材质
         ItemExtraModel.registerExtraModel(KinsWatheItems.PHONE);
