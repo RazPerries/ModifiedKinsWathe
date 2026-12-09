@@ -12,6 +12,7 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.BsXinQin.kinswathe.KinsWatheItems;
@@ -59,6 +60,7 @@ public class WrenchItem extends Item implements AdventureUsable {
                         neighborDoorEntity.markDirty();
                     }
                     world.playSound(null, blockPos, SoundEvents.BLOCK_PISTON_CONTRACT, SoundCategory.PLAYERS, 0.8F, 1.0F);
+                    player.getStackInHand(Hand.MAIN_HAND).decrementUnlessCreative(1, player);
                     return ActionResult.SUCCESS;
                 }
             }

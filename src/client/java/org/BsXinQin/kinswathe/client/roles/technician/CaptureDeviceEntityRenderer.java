@@ -18,6 +18,8 @@ import org.BsXinQin.kinswathe.entities.CaptureDeviceEntity;
 import org.agmas.noellesroles.Noellesroles;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.UUID;
+
 public class CaptureDeviceEntityRenderer extends EntityRenderer<CaptureDeviceEntity> {
 
     private final ItemRenderer itemRenderer;
@@ -43,10 +45,12 @@ public class CaptureDeviceEntityRenderer extends EntityRenderer<CaptureDeviceEnt
     public void render(@NotNull CaptureDeviceEntity entity, float yaw, float tickDelta, @NotNull MatrixStack matrices, @NotNull VertexConsumerProvider vertexConsumers, int light) {
         if (MinecraftClient.getInstance().player == null) return;
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
-        if (gameWorld.isRole(MinecraftClient.getInstance().player, Noellesroles.TRAPPER) || WatheClient.isPlayerSpectatingOrCreative()
+        UUID mineOwner = entity.getOwner();
+        UUID trackedPlayer = entity.getTrackedPlayer();
+        if ((entity.age >= 2 || !(this.dispatcher.camera.getFocusedEntity().squaredDistanceTo(entity) < (double)12.25F)) && (gameWorld.isRole(MinecraftClient.getInstance().player, Noellesroles.TRAPPER) || MinecraftClient.getInstance().player.getUuid().equals(mineOwner) || WatheClient.isPlayerSpectatingOrCreative()
                 || (entity.age <= 3 * 20 && !GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld()).isInnocent(MinecraftClient.getInstance().player))
-                || (MinecraftClient.getInstance().player.squaredDistanceTo(entity) < (1.5 * 5.0) && !entity.isSelectiveTarget())
-                || (MinecraftClient.getInstance().player.squaredDistanceTo(entity) < (1.5 * 5.0) && entity.isSelectiveTarget())) {
+                || (MinecraftClient.getInstance().player.squaredDistanceTo(entity) < (1.5 * 5.0) && (mineOwner == null || mineOwner.equals(trackedPlayer)))
+                || (MinecraftClient.getInstance().player.squaredDistanceTo(entity) < (1.5 * 5.0) && MinecraftClient.getInstance().player.getUuid().equals(trackedPlayer)))) {
             matrices.push();
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-entity.getYaw()));
             matrices.translate(0.0F, (float) entity.hashCode() % 24.0F * 1.0E-4F, 0.0F);

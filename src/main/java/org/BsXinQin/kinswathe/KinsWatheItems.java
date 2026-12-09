@@ -121,7 +121,7 @@ public class KinsWatheItems {
         GameConstants.ITEM_COOLDOWNS.put(PILL, GameConstants.getInTicks(0,60));
         GameConstants.ITEM_COOLDOWNS.put(POISON_INJECTOR, GameConstants.getInTicks(0,40));
         GameConstants.ITEM_COOLDOWNS.put(SULFURIC_ACID_BARREL, GameConstants.getInTicks(1,0));
-        GameConstants.ITEM_COOLDOWNS.put(WRENCH, GameConstants.getInTicks(2,0));
+        GameConstants.ITEM_COOLDOWNS.put(WRENCH, GameConstants.getInTicks(0,20));
         //图标冷却
         GameConstants.ITEM_COOLDOWNS.put(ICON_ABILITY_COOLDOWN_REFRESH, GameConstants.getInTicks(5,0));
         GameConstants.ITEM_COOLDOWNS.put(ICON_POTION_EFFECT_REFRESH, GameConstants.getInTicks(3,0));

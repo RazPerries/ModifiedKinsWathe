@@ -9,6 +9,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import org.BsXinQin.kinswathe.KinsWathe;
 import org.BsXinQin.kinswathe.KinsWatheItems;
@@ -23,18 +24,12 @@ public class TechnicianComponent implements AutoSyncedComponent, ServerTickingCo
     public static final ComponentKey<TechnicianComponent> KEY = ComponentRegistry.getOrCreate(Identifier.of(KinsWathe.MOD_ID, "technician"), TechnicianComponent.class);
 
     @NotNull private final PlayerEntity player;
-    public int technicianTicks = 0;
     public int blackoutTicks = 0;
 
     public TechnicianComponent(@NotNull PlayerEntity player) {this.player = player;}
 
     @Override
     public void serverTick() {
-        if (this.technicianTicks > 0) {
-            this.notInGameReset();
-            -- this.technicianTicks;
-            this.sync();
-        }
         if (this.blackoutTicks > 0) {
             this.notInGameReset();
             -- this.blackoutTicks;
@@ -53,25 +48,19 @@ public class TechnicianComponent implements AutoSyncedComponent, ServerTickingCo
         this.sync();
     }
 
-    public void setCapturedTicks(int ticks) {
-        this.technicianTicks = ticks;
-        this.sync();
-    }
-
     public static void stopBlackout(@NotNull PlayerEntity player) {
         player.getItemCooldownManager().set(KinsWatheItems.ICON_POWER_RESTORATION, GameConstants.ITEM_COOLDOWNS.get(KinsWatheItems.ICON_POWER_RESTORATION));
         WorldBlackoutComponent.KEY.get(player.getWorld()).reset();
         for (ServerPlayerEntity serverPlayer : player.getWorld().getServer().getPlayerManager().getPlayerList()) {
             if (serverPlayer == null) continue;
             TechnicianComponent playerBlackout = TechnicianComponent.KEY.get(serverPlayer);
-            serverPlayer.playSoundToPlayer(WatheSounds.BLOCK_LIGHT_TOGGLE, SoundCategory.PLAYERS, 1.0F, 1.0F);
+            serverPlayer.playSoundToPlayer(SoundEvents.BLOCK_PISTON_CONTRACT, SoundCategory.PLAYERS, 1.0F, 1.0F);
             playerBlackout.blackoutTicks = 0;
             playerBlackout.sync();
         }
     }
 
     public void reset() {
-        this.technicianTicks = 0;
         this.blackoutTicks = 0;
     }
 
@@ -81,13 +70,11 @@ public class TechnicianComponent implements AutoSyncedComponent, ServerTickingCo
 
     @Override
     public void writeToNbt(@NotNull NbtCompound tag, RegistryWrapper.@NotNull WrapperLookup registryLookup) {
-        tag.putInt("technicianTicks", this.technicianTicks);
         tag.putInt("blackoutTicks", this.blackoutTicks);
     }
 
     @Override
     public void readFromNbt(@NotNull NbtCompound tag, RegistryWrapper.@NotNull WrapperLookup registryLookup) {
-        this.technicianTicks = tag.contains("technicianTicks") ? tag.getInt("technicianTicks") : 0;
         this.blackoutTicks = tag.contains("blackoutTicks") ? tag.getInt("blackoutTicks") : 0;
     }
 }

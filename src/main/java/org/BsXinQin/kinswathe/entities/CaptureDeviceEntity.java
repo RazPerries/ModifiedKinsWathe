@@ -5,6 +5,8 @@ import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
@@ -22,11 +24,13 @@ import java.util.List;
 import java.util.UUID;
 
 public class CaptureDeviceEntity extends Entity {
+    private static final TrackedData<String> mineOwner = DataTracker.registerData(CaptureDeviceEntity.class, TrackedDataHandlerRegistry.STRING);
+    private static final TrackedData<String> trackedPlayer = DataTracker.registerData(CaptureDeviceEntity.class, TrackedDataHandlerRegistry.STRING);
 
-    public void initDataTracker(DataTracker.Builder builder) {}
-
-    public UUID mineOwner;
-    public UUID trackedPlayer;
+    public void initDataTracker(DataTracker.Builder builder) {
+        builder.add(mineOwner, "");
+        builder.add(trackedPlayer, "");
+    }
 
     public CaptureDeviceEntity(@NotNull EntityType<?> type, @NotNull World world) {
         super(type, world);
@@ -35,6 +39,10 @@ public class CaptureDeviceEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (this.getOwner() == null) {
+            this.discard();
+            return;
+        }
         if (this.getWorld().isClient) return;
         if (GameWorldComponent.KEY.get(getWorld()).getGameStatus() == GameWorldComponent.GameStatus.STARTING
                 || GameWorldComponent.KEY.get(getWorld()).getGameStatus() == GameWorldComponent.GameStatus.STOPPING) {
@@ -42,34 +50,34 @@ public class CaptureDeviceEntity extends Entity {
             return;
         }
         if (this.age <= 3 * 20) return;
-        if (this.mineOwner == null) return;
-        if (this.trackedPlayer == null) this.trackedPlayer = mineOwner;
+        if (this.getOwner() == null) return;
+        if (this.getTrackedPlayer() == null) this.setTrackedPlayer(this.getOwner());
         if (this.isSelectiveTarget()) {
             if (this.age >= 40*20) {
-                if (getWorld().getPlayerByUuid(mineOwner) != null) {
-                    getWorld().getPlayerByUuid(mineOwner).sendMessage(Text.literal("A trap has expired.").withColor(Noellesroles.TRAPPER.color()), true);
+                if (GameFunctions.isPlayerAliveAndSurvival(getWorld().getPlayerByUuid(getOwner()))) {
+                    getWorld().getPlayerByUuid(this.getOwner()).sendMessage(Text.literal("A trap has expired.").withColor(Noellesroles.TRAPPER.color()), true);
                 }
                 this.discard();
             }
         } else if (!this.isSelectiveTarget()) {
             if (this.age >= 80*20) {
-                if (getWorld().getPlayerByUuid(mineOwner) != null) {
-                    getWorld().getPlayerByUuid(mineOwner).sendMessage(Text.literal("A trap has expired.").withColor(Noellesroles.TRAPPER.color()), true);
+                if (GameFunctions.isPlayerAliveAndSurvival(getWorld().getPlayerByUuid(getOwner()))) {
+                    getWorld().getPlayerByUuid(this.getOwner()).sendMessage(Text.literal("A trap has expired.").withColor(Noellesroles.TRAPPER.color()), true);
                 }
                 this.discard();
             }
         }
         List<PlayerEntity> players = getWorld().getEntitiesByClass(PlayerEntity.class, getBoundingBox().expand(0), (player) -> {
             if (!this.isSelectiveTarget()) {
-                return !GameFunctions.isPlayerSpectatingOrCreative(player) && !player.isSneaking() && !player.getUuid().equals(mineOwner);
+                return !GameFunctions.isPlayerSpectatingOrCreative(player) && !player.isSneaking() && !player.getUuid().equals(this.getOwner());
             } else {
-                return !GameFunctions.isPlayerSpectatingOrCreative(player) && !player.isSneaking() && player.getUuid().equals(trackedPlayer);
+                return !GameFunctions.isPlayerSpectatingOrCreative(player) && !player.isSneaking() && player.getUuid().equals(this.getTrackedPlayer());
             }
         });
 
         if (!players.isEmpty()) {
             PlayerEntity target = players.get(this.getWorld().random.nextInt(players.size()));
-            PlayerEntity mineOwnerEntity = this.getWorld().getPlayerByUuid(this.mineOwner);
+            PlayerEntity mineOwnerEntity = this.getWorld().getPlayerByUuid(this.getOwner());
             if (target != null) {
                 if (!this.isSelectiveTarget()) target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 5 * 20, 2));
                 else target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 10 * 20, 2));
@@ -99,23 +107,37 @@ public class CaptureDeviceEntity extends Entity {
         return true;
     }
 
-    public void setOwner(@NotNull UUID mineOwner) {
-        this.mineOwner = mineOwner;
+    public void setOwner(UUID owner) {
+        this.dataTracker.set(mineOwner, owner.toString());
+    }
+
+    public void setTrackedPlayer(UUID player) {
+        this.dataTracker.set(trackedPlayer, player.toString());
+    }
+
+    public UUID getOwner() {
+        if (!this.dataTracker.get(mineOwner).isEmpty()) return UUID.fromString(this.dataTracker.get(mineOwner));
+        else return null;
+    }
+
+    public UUID getTrackedPlayer() {
+        if (!this.dataTracker.get(trackedPlayer).isEmpty()) return UUID.fromString(this.dataTracker.get(trackedPlayer));
+        else return null;
     }
 
     public boolean isSelectiveTarget() {
-        return !trackedPlayer.equals(mineOwner);
+        return !this.getTrackedPlayer().equals(this.getOwner());
     }
 
     @Override
     protected void writeCustomDataToNbt(@NotNull NbtCompound nbt) {
-        if (this.mineOwner != null) nbt.putUuid("mineOwner", this.mineOwner);
-        if (this.trackedPlayer != null) nbt.putUuid("trackedPlayer", this.trackedPlayer);
+        if (this.getOwner() != null) nbt.putUuid("mineOwner", this.getOwner());
+        if (this.getTrackedPlayer() != null) nbt.putUuid("trackedPlayer", this.getOwner());
     }
 
     @Override
     protected void readCustomDataFromNbt(@NotNull NbtCompound nbt) {
-        this.mineOwner = nbt.contains("mineOwner") ? nbt.getUuid("mineOwner") : this.mineOwner;
-        this.trackedPlayer = nbt.contains("trackedPlayer") ? nbt.getUuid("trackedPlayer") : this.mineOwner;
+        if (nbt.contains("mineOwner")) this.dataTracker.set(mineOwner, nbt.getString("mineOwner"));
+        if (nbt.contains("trackedPlayer")) this.dataTracker.set(trackedPlayer, nbt.getString("trackedPlayer"));
     }
 }

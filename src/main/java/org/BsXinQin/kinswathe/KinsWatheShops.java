@@ -1,5 +1,6 @@
 package org.BsXinQin.kinswathe;
 
+import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.index.WatheItems;
@@ -110,8 +111,8 @@ public class KinsWatheShops {
     //技术员商店
     public static List<ShopEntry> getTechnicianShop(@NotNull World world) {
         return Util.make(new ArrayList<>(), (entries) -> {
-            entries.add(new ShopEntry(KinsWatheItems.WRENCH.getDefaultStack(), ConfigWorldComponent.KEY.get(world).TechnicianWrenchPrice, ShopEntry.Type.TOOL));
-            entries.add(new ShopEntry(KinsWatheItems.CAPTURE_DEVICE.getDefaultStack(), ConfigWorldComponent.KEY.get(world).TechnicianCaptureDevicePrice, ShopEntry.Type.TOOL));
+            entries.add(new ShopEntry(KinsWatheItems.WRENCH.getDefaultStack(), 75, ShopEntry.Type.TOOL));
+            entries.add(new ShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 75, ShopEntry.Type.TOOL));
             entries.add(new ShopEntry(KinsWatheItems.ICON_POWER_RESTORATION.getDefaultStack(), ConfigWorldComponent.KEY.get(world).TechnicianPowerRestorationPrice, ShopEntry.Type.TOOL));
         });
     }
@@ -124,6 +125,15 @@ public class KinsWatheShops {
     public static boolean handlePurchase(@NotNull PlayerEntity player, int balance, @NotNull Item item, int price) {
         if (balance >= price && !player.getItemCooldownManager().isCoolingDown(item)) {
             if (item == WatheItems.NOTE) player.giveItemStack((new ItemStack(WatheItems.NOTE, 4)));
+            else if (item == WatheItems.LOCKPICK) {
+                if (GameWorldComponent.KEY.get(player.getWorld()).isRole(player, KinsWatheRoles.TECHNICIAN)) {
+                    ItemStack lockpick = new ItemStack(WatheItems.LOCKPICK, 1);
+                    lockpick.setDamage(5);
+                    player.giveItemStack(lockpick);
+                } else {
+                    player.giveItemStack(WatheItems.LOCKPICK.getDefaultStack());
+                }
+            }
             else if (item == WatheItems.BLACKOUT) PlayerShopComponent.useBlackout(player);
             else if (item == WatheItems.PSYCHO_MODE) PlayerShopComponent.usePsychoMode(player);
             else if (item == WatheItems.TRASH_ITEM) PlayerShopComponent.useTrash(player);

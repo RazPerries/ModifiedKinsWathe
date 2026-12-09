@@ -87,7 +87,7 @@
   "item.kinswathe.sulfuric_acid_barrel.tooltip": "Use on a dead player to dissolve them\n1min CD | Unlimited | Visible (Evil Item)",
 
   "item.kinswathe.wrench": "Wrench",
-  "item.kinswathe.wrench.tooltip": "Use on a jammed/breached door to restore them\n2min CD | Single-Use | Concealed",
+  "item.kinswathe.wrench.tooltip": "Use on a jammed/breached door to restore them\n20s CD | Single-Use | Concealed",
 
   "shop.purchase_failed": "Purchase Failed",
   "tip.cooldown_temporary": "On cooldown...",

@@ -21,12 +21,8 @@ import org.BsXinQin.kinswathe.KinsWatheEntities;
 import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.BsXinQin.kinswathe.entities.CaptureDeviceEntity;
 import org.agmas.noellesroles.Noellesroles;
+import org.agmas.noellesroles.trapper.TrapperPlayerComponent;
 import org.jetbrains.annotations.NotNull;
-
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.UUID;
 
 public class CaptureDeviceItem extends Item implements AdventureUsable {
 
@@ -38,31 +34,23 @@ public class CaptureDeviceItem extends Item implements AdventureUsable {
     public @NotNull ActionResult useOnBlock(@NotNull ItemUsageContext context) {
         PlayerEntity player = context.getPlayer();
         World world = player.getWorld();
-        if (player.getItemCooldownManager().isCoolingDown(this)) return ActionResult.PASS;
-        if (GameWorldComponent.KEY.get(context.getWorld()).getGameStatus() == GameWorldComponent.GameStatus.STOPPING) return ActionResult.PASS;
-        if (context.getSide() == Direction.UP) {
-            KinsWatheItems.setItemAfterUsing(player, this, context.getHand());
-            if (!world.isClient) {
+        if (!world.isClient) {
+            if (player.getItemCooldownManager().isCoolingDown(this)) return ActionResult.PASS;
+            if (GameWorldComponent.KEY.get(context.getWorld()).getGameStatus() == GameWorldComponent.GameStatus.STOPPING)
+                return ActionResult.PASS;
+            if (context.getSide() == Direction.UP) {
+                KinsWatheItems.setItemAfterUsing(player, this, context.getHand());
                 Vec3d spawnPos = context.getHitPos();
                 CaptureDeviceEntity entity = KinsWatheEntities.CAPTURE_DEVICE.create(world);
                 player.playSoundToPlayer(SoundEvents.BLOCK_LANTERN_PLACE, SoundCategory.PLAYERS, 0.5F, 1.0F);
-                entity.setPosition(spawnPos.x, spawnPos.y, spawnPos.z);
+                entity.setPosition(spawnPos.getX(), spawnPos.getY(), spawnPos.getZ());
                 entity.setYaw(player.getHeadYaw());
                 entity.setOwner(player.getUuid());
                 if (FabricLoader.getInstance().isModLoaded("noellesroles")) {
-                    try {
-                        Class<?> TrapperComponentClass = Class.forName("org.agmas.noellesroles.trapper.TrapperPlayerComponent");
-                        Field keyField = TrapperComponentClass.getField("KEY");
-                        Object componentKey = keyField.get(null);
-                        Method getComponentMethod = componentKey.getClass().getMethod("get", Object.class);
-                        Object TrapperInstance = getComponentMethod.invoke(componentKey, player);
-                        Method getTrackedPlayer = TrapperComponentClass.getMethod("getTrackedPlayer");
-                        Method setTrackedPlayer = TrapperComponentClass.getMethod("setTrackedPlayer", UUID.class);
-                        entity.trackedPlayer = (UUID) getTrackedPlayer.invoke(TrapperInstance);
-                        setTrackedPlayer.invoke(TrapperInstance, player.getUuid());
-                    } catch (NoSuchFieldException | ClassNotFoundException | InvocationTargetException |
-                             IllegalAccessException | NoSuchMethodException ignored) {
-                    }
+                    entity.setTrackedPlayer(TrapperPlayerComponent.KEY.get(player).getTrackedPlayer());
+                    TrapperPlayerComponent.KEY.get(player).setTrackedPlayer(player.getUuid());
+                } else {
+                    entity.setTrackedPlayer(player.getUuid());
                 }
                 world.spawnEntity(entity);
             }
@@ -76,17 +64,7 @@ public class CaptureDeviceItem extends Item implements AdventureUsable {
             if (!user.getWorld().isClient) {
                 if (entity instanceof PlayerEntity playerEntity) {
                     if (user.isCreative() && user.isSneaking()) return ActionResult.PASS;
-                    try {
-                        Class<?> TrapperComponentClass = Class.forName("org.agmas.noellesroles.trapper.TrapperPlayerComponent");
-                        Field keyField = TrapperComponentClass.getField("KEY");
-                        Object componentKey = keyField.get(null);
-                        Method getComponentMethod = componentKey.getClass().getMethod("get", Object.class);
-                        Object TrapperInstance = getComponentMethod.invoke(componentKey, user);
-                        Method setTrackedPlayer = TrapperComponentClass.getMethod("setTrackedPlayer", UUID.class);
-                        setTrackedPlayer.invoke(TrapperInstance, playerEntity.getUuid());
-                    } catch (NoSuchFieldException | ClassNotFoundException | InvocationTargetException |
-                             IllegalAccessException | NoSuchMethodException ignored) {
-                    }
+                    TrapperPlayerComponent.KEY.get(user).setTrackedPlayer(playerEntity.getUuid());
                     user.playSoundToPlayer(SoundEvents.BLOCK_DISPENSER_DISPENSE, SoundCategory.PLAYERS, 0.5F, 1.0F);
                     user.sendMessage(Text.literal("Configured to detect selected player.").withColor(Noellesroles.TRAPPER.color()), true);
                     return ActionResult.SUCCESS;
@@ -99,25 +77,14 @@ public class CaptureDeviceItem extends Item implements AdventureUsable {
     @Override
     public TypedActionResult<ItemStack> use(@NotNull World world, @NotNull PlayerEntity user, Hand hand) {
         if (FabricLoader.getInstance().isModLoaded("noellesroles")) {
-                if (!world.isClient) {
-                    if (user.isSneaking()) {
-                        try {
-                            Class<?> TrapperComponentClass = Class.forName("org.agmas.noellesroles.trapper.TrapperPlayerComponent");
-                            Field keyField = TrapperComponentClass.getField("KEY");
-                            Object componentKey = keyField.get(null);
-                            Method getComponentMethod = componentKey.getClass().getMethod("get", Object.class);
-                            Object TrapperInstance = getComponentMethod.invoke(componentKey, user);
-                            Method getTrackedPlayer = TrapperComponentClass.getMethod("getTrackedPlayer");
-                            Method setTrackedPlayer = TrapperComponentClass.getMethod("setTrackedPlayer", UUID.class);
-                            UUID trackedPlayerUUID = (UUID) getTrackedPlayer.invoke(TrapperInstance);
-                            if (!trackedPlayerUUID.equals(user.getUuid())) {
-                                setTrackedPlayer.invoke(TrapperInstance, user.getUuid());
-                                user.playSoundToPlayer(SoundEvents.BLOCK_DISPENSER_DISPENSE, SoundCategory.PLAYERS, 0.5F, 1.0F);
-                                user.sendMessage(Text.literal("Cleared player selective activation").withColor(Noellesroles.TRAPPER.color()), true);
-                                return TypedActionResult.success(user.getStackInHand(hand));
-                            }
-                        } catch (NoSuchFieldException | ClassNotFoundException | InvocationTargetException |
-                                 IllegalAccessException | NoSuchMethodException ignored) {
+            if (!world.isClient) {
+                if (user.isSneaking()) {
+                    TrapperPlayerComponent trapperPlayerComponent = TrapperPlayerComponent.KEY.get(user);
+                    if (!trapperPlayerComponent.getTrackedPlayer().equals(user.getUuid())) {
+                        trapperPlayerComponent.setTrackedPlayer(user.getUuid());
+                        user.playSoundToPlayer(SoundEvents.BLOCK_DISPENSER_DISPENSE, SoundCategory.PLAYERS, 0.5F, 1.0F);
+                        user.sendMessage(Text.literal("Cleared player selective activation").withColor(Noellesroles.TRAPPER.color()), true);
+                        return TypedActionResult.success(user.getStackInHand(hand));
                     }
                 }
             }
