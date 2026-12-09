@@ -1,6 +1,7 @@
 {
   "key.kinswathe.ability": "Ability",
   "tip.kinswathe.cooldown": "Ability usable in %ss",
+  "tip.kinswathe.ability_used": "%ss until ability ends.",
   "tip.kinswathe.ability.can_use": "Use %s to activate ability",
   "tip.kinswathe.ability.not_enough_money": "You require %s§f\uE781§r to use this ability.",
 
@@ -129,7 +130,7 @@
 
   "guidebook.role.kinswathe:robot": "Robot",
   "guidebook.role.title.kinswathe:robot": "Clanker",
-  "guidebook.role.description.kinswathe:robot": "A mechanical being with survival measures installed.\n\n - Has an instance of poison defense at the start of the round.\n\n - When poisoned, they are notified. This includes both defended and undefended poisons.\n\n - Poison defense is strictly preventive. If you are already poisoned, then it will do nothing.\n\nAbility (Costs 150 coins):\n\n - When used, it refreshes your poison defense. (Does not stack)\n\n - Additionally gives 10s of night vision and x4 stamina regeneration.\n\n - Has a cooldown of 90s.",
+  "guidebook.role.description.kinswathe:robot": "A mechanical being with survival measures installed.\n\n - Has an instance of poison defense at the start of the round.\n\n - When poisoned, they are notified. This includes both defended and undefended poisons.\n\n - Poison defense is strictly preventive. If you are already poisoned, then it will do nothing.\n\nAbility (Costs 150 coins):\n\n - When used, refreshes your poison defense. (Does not stack)\n\n - Gives 15s of night vision and x4 stamina regeneration.\n\n - Has a cooldown of 90s.",
 
   "guidebook.role.kinswathe:technician": "Technician (DISABLED)",
   "guidebook.role.title.kinswathe:technician": "TBD",

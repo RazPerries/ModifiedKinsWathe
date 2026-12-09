@@ -11,6 +11,7 @@ import net.minecraft.text.Text;
 import org.BsXinQin.kinswathe.KinsWatheRoles;
 import org.BsXinQin.kinswathe.client.KinsWatheInitializeClient;
 import org.BsXinQin.kinswathe.component.AbilityPlayerComponent;
+import org.BsXinQin.kinswathe.roles.robot.RobotComponent;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -29,9 +30,12 @@ public abstract class RobotHudMixin {
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
         AbilityPlayerComponent ability = AbilityPlayerComponent.KEY.get(MinecraftClient.getInstance().player);
         if (gameWorld.isRole(MinecraftClient.getInstance().player, KinsWatheRoles.ROBOT) && WatheClient.isPlayerAliveAndInSurvival()) {
+            RobotComponent robotComponent = RobotComponent.KEY.get(MinecraftClient.getInstance().player);
             int drawY = context.getScaledWindowHeight();
             Text line;
-            if (ability.cooldown > 0) {
+            if (robotComponent.calibrationTicks > 0) {
+                line = Text.translatable("tip.kinswathe.ability_used", robotComponent.calibrationTicks/20);
+            } else if (ability.cooldown > 0) {
                 line = Text.translatable("tip.kinswathe.cooldown", ability.cooldown / 20);
             } else {
                 line = Text.translatable("tip.kinswathe.ability.can_use", KinsWatheInitializeClient.abilityBind.getBoundKeyLocalizedText());
