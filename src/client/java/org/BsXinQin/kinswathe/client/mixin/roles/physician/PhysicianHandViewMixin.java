@@ -16,7 +16,7 @@ public class PhysicianHandViewMixin {
     @WrapOperation(method = "render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/entity/LivingEntity;FFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getMainHandStack()Lnet/minecraft/item/ItemStack;"))
     private ItemStack hidePillHandView(@NotNull LivingEntity entity, @NotNull Operation<ItemStack> original) {
         ItemStack stack = original.call(entity);
-        if (stack.isOf(KinsWatheItems.PILL) || stack.isOf(KinsWatheItems.POISON_INJECTOR) || stack.isOf(KinsWatheItems.WRENCH)) {
+        if (stack.isOf(KinsWatheItems.PILL) || stack.isOf(KinsWatheItems.WRENCH)) {
             return ItemStack.EMPTY;
         }
         return stack;

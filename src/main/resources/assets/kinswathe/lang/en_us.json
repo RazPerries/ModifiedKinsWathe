@@ -81,7 +81,7 @@
   "item.kinswathe.pill.tooltip": "Use on a player to cleanse their poison\nSneak + Use to apply to yourself\nIs used regardless of their or your poison status\n60s CD | Single-Use | Concealed",
 
   "item.kinswathe.poison_injector": "Poison Injector",
-  "item.kinswathe.poison_injector.tooltip": "Use on a player to poison them\nKills the player if they're already poisoned\n30s CD | Single-Use | Concealed",
+  "item.kinswathe.poison_injector.tooltip": "Use on a player to poison them\nKills the player if they're already poisoned\n40s CD | Unlimited | Visible (Evil Item)",
 
   "item.kinswathe.sulfuric_acid_barrel": "Sulfuric Acid Barrel",
   "item.kinswathe.sulfuric_acid_barrel.tooltip": "Use on a dead player to dissolve them\n1min CD | Unlimited | Visible (Evil Item)",
@@ -114,7 +114,7 @@
 
   "guidebook.role.kinswathe:drugmaker": "Drugmaker",
   "guidebook.role.title.kinswathe:drugmaker": "JESSE! WE NEED TO COOK",
-  "guidebook.role.description.kinswathe:drugmaker": "An expert in poisons and fabrication of poison weaponry.\n\n - Can see poisoned players even without instinct.\n\n - Has cheaper access to poison vials and scorpions.\n\n - Has unique access to the poison injector and blowgun.\n\n - Cannot spawn in unless there is 1 other killer.\n\nPoison Injector Item (50 coins)\n\n - Can be used to directly poison a player upon right-clicking them.\n\n - If the person is already poisoned, then it will kill them instead. \n\n - 1 time use, has a cooldown of 60s.\n\nBlowgun (150 coins)\n\n - A ranged way to poison a player.\n\n - Makes noise when used and is visible to other players.\n\n - 1 time use, has a cooldown of 60s.",
+  "guidebook.role.description.kinswathe:drugmaker": "An expert in poisons and fabrication of poison weaponry.\n\n - Can see poisoned players even without instinct.\n\n - Has cheaper access to poison vials and scorpions.\n\n - Has unique access to the poison injector and blowgun.\n\n - Cannot spawn in unless there is 1 other killer.\n\nPoison Injector Item (75 coins)\n\n - Can be used to directly poison a player upon right-clicking them.\n\n - If the person is already poisoned, then it will kill them instead. \n\n - unlimited uses, has a cooldown of 40s.\n\nBlowgun (175 coins)\n\n - A ranged way to poison a player.\n\n - Makes noise when used and is visible to other players.\n\n - 1 time use, has a cooldown of 30s.\n\nNOTE: Poison starts showing symptoms at ~10s after application. Be careful when applying poison!",
 
   "guidebook.role.kinswathe:hacker": "Hacker (DISABLED)",
   "guidebook.role.title.kinswathe:hacker": "TBD",

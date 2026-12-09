@@ -35,7 +35,6 @@ public class PoisonInjectorItem extends Item {
                 targetPoison.setPoisonTicks(poisonTicks, player.getUuid(), false);
                 player.playSoundToPlayer(SoundEvents.ENTITY_SPIDER_DEATH, SoundCategory.PLAYERS, 0.5f, 1.0f);
             }
-            player.getStackInHand(hand).decrementUnlessCreative(1, player);
             return ActionResult.SUCCESS;
         }
         return ActionResult.PASS;

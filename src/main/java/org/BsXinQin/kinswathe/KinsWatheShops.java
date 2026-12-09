@@ -82,8 +82,8 @@ public class KinsWatheShops {
                     entries.set(entries.indexOf(entry), new ShopEntry(WatheItems.SCORPION.getDefaultStack(), 25, ShopEntry.Type.POISON));
                 }
             }
-            entries.addFirst(new ShopEntry(KinsWatheItems.POISON_INJECTOR.getDefaultStack(), 50, ShopEntry.Type.POISON));
-            entries.addFirst(new ShopEntry(KinsWatheItems.BLOWGUN.getDefaultStack(), 150, ShopEntry.Type.POISON));
+            entries.addFirst(new ShopEntry(KinsWatheItems.POISON_INJECTOR.getDefaultStack(), 75, ShopEntry.Type.POISON));
+            entries.addFirst(new ShopEntry(KinsWatheItems.BLOWGUN.getDefaultStack(), 175, ShopEntry.Type.POISON));
         });
     }
     //黑客商店
