@@ -2,6 +2,7 @@ package org.BsXinQin.kinswathe;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
+import dev.doctor4t.wathe.cca.WorldBlackoutComponent;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.index.WatheSounds;
@@ -140,7 +141,17 @@ public class KinsWatheShops {
             else if (item == KinsWatheItems.ICON_WEAPON_COOLDOWN_REFRESH) HackerComponent.refreshWeaponCooldown(player);
             else if (item == KinsWatheItems.ICON_ABILITY_COOLDOWN_REFRESH) HackerComponent.refreshAbilityCooldown(player);
             else if (item == KinsWatheItems.ICON_POTION_EFFECT_REFRESH) HackerComponent.refreshPotionEffect(player);
-            else if (item == KinsWatheItems.ICON_POWER_RESTORATION) TechnicianComponent.stopBlackout(player);
+            else if (item == KinsWatheItems.ICON_POWER_RESTORATION) {
+                if (WorldBlackoutComponent.KEY.get(player.getWorld()).isBlackoutActive() && WorldBlackoutComponent.KEY.get(player.getWorld()).ticks > GameConstants.getInTicks(0,5)) {
+                TechnicianComponent.stopBlackout(player);
+                } else {
+                    player.sendMessage(Text.translatable("shop.purchase_failed").withColor(0xAA0000), true);
+                    if (player instanceof @NotNull ServerPlayerEntity serverPlayer) {
+                        serverPlayer.playSoundToPlayer(WatheSounds.UI_SHOP_BUY_FAIL, SoundCategory.PLAYERS, 1.0F, 0.9F + player.getRandom().nextFloat() * 0.2F);
+                    }
+                    return false;
+                }
+            }
             else player.giveItemStack(item.getDefaultStack());
             if (player instanceof @NotNull ServerPlayerEntity serverPlayer) {
                 serverPlayer.playSoundToPlayer(WatheSounds.UI_SHOP_BUY, SoundCategory.PLAYERS,1.0F, 0.9F + player.getRandom().nextFloat() * 0.2F);

@@ -163,7 +163,7 @@ public class HackerComponent implements AutoSyncedComponent, ServerTickingCompon
             if (gameWorld.canUseKillerFeatures(serverPlayer)) {
                 AbilityPlayerComponent ability = AbilityPlayerComponent.KEY.get(serverPlayer);
                 serverPlayer.sendMessage(Text.translatable("tip.kinswathe.hacker.ability_cooldown_refresh").withColor(Color.GREEN.getRGB()), true);
-                serverPlayer.playSoundToPlayer(SoundEvents.ENTITY_ELDER_GUARDIAN_CURSE, SoundCategory.PLAYERS, 1.0F, 1.0F);
+                serverPlayer.playSoundToPlayer(SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE, SoundCategory.PLAYERS, 1.0F, 1.0F);
                 serverPlayer.getItemCooldownManager().set(WatheItems.PSYCHO_MODE, 0);
                 ability.setAbilityCooldown(0);
             }
