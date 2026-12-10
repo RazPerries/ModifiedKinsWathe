@@ -125,7 +125,7 @@ public class KinsWatheItems {
         //图标冷却
         GameConstants.ITEM_COOLDOWNS.put(ICON_ABILITY_COOLDOWN_REFRESH, GameConstants.getInTicks(5,0));
         GameConstants.ITEM_COOLDOWNS.put(ICON_POTION_EFFECT_REFRESH, GameConstants.getInTicks(3,0));
-        GameConstants.ITEM_COOLDOWNS.put(ICON_POWER_RESTORATION, GameConstants.getInTicks(3,0));
+        GameConstants.ITEM_COOLDOWNS.put(ICON_POWER_RESTORATION, GameConstants.getInTicks(2,30));
         GameConstants.ITEM_COOLDOWNS.put(ICON_WEAPON_COOLDOWN_REFRESH, GameConstants.getInTicks(3,0));
     }
 

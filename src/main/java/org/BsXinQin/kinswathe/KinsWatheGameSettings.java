@@ -112,6 +112,10 @@ public class KinsWatheGameSettings {
             serverPlayer.getItemCooldownManager().set(WatheItems.GRENADE, GameConstants.getInTicks(0, KinsWatheConfig.HANDLER.instance().StartingCooldown));
             serverPlayer.getItemCooldownManager().set(WatheItems.REVOLVER, GameConstants.getInTicks(0, KinsWatheConfig.HANDLER.instance().StartingCooldown));
             serverPlayer.getItemCooldownManager().set(WatheItems.PSYCHO_MODE, GameConstants.getInTicks(0, KinsWatheConfig.HANDLER.instance().StartingCooldown));
+            serverPlayer.getItemCooldownManager().set(WatheItems.GUN_PSYCHO_MODE, GameConstants.getInTicks(0, KinsWatheConfig.HANDLER.instance().StartingCooldown));
+            serverPlayer.getItemCooldownManager().set(WatheItems.CEREMONIAL_DAGGER, GameConstants.getInTicks(0, KinsWatheConfig.HANDLER.instance().StartingCooldown));
+            serverPlayer.getItemCooldownManager().set(WatheItems.SHANK, GameConstants.getInTicks(0, KinsWatheConfig.HANDLER.instance().StartingCooldown));
+            serverPlayer.getItemCooldownManager().set(WatheItems.EMERGENCY_REVOLVER, GameConstants.getInTicks(0, KinsWatheConfig.HANDLER.instance().StartingCooldown));
             //HarpySimpleRoles物品安全时间
             if (FabricLoader.getInstance().isModLoaded("harpysimpleroles")) {
                 serverPlayer.getItemCooldownManager().set(Registries.ITEM.get(Identifier.of("harpysimpleroles", "toxin")), GameConstants.getInTicks(0, KinsWatheConfig.HANDLER.instance().StartingCooldown));

@@ -125,7 +125,7 @@ public class KinsWatheRoles {
     //富豪
     public static Modifier MAGNATE = registerModifier(new Modifier(
             Identifier.of(KinsWathe.MOD_ID, "magnate"),
-            0xFFFF00,
+            new Color(255, 253, 130).getRGB(),
             null,
             new ArrayList<>(rolesHavePassiveIncome()),
             false,
