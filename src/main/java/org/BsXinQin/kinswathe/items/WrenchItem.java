@@ -1,6 +1,7 @@
 package org.BsXinQin.kinswathe.items;
 
 import dev.doctor4t.wathe.block.SmallDoorBlock;
+import dev.doctor4t.wathe.block.VaultDoorBlock;
 import dev.doctor4t.wathe.block_entity.SmallDoorBlockEntity;
 import dev.doctor4t.wathe.util.AdventureUsable;
 import net.minecraft.block.BlockState;
@@ -32,6 +33,7 @@ public class WrenchItem extends Item implements AdventureUsable {
         BlockState state = world.getBlockState(pos);
         if (player.getItemCooldownManager().isCoolingDown(this)) return ActionResult.FAIL;
         if (!world.isClient && state.getBlock() instanceof @NotNull SmallDoorBlock) {
+            if (state.getBlock() instanceof VaultDoorBlock) return ActionResult.PASS;
             BlockPos blockPos = state.get(SmallDoorBlock.HALF) == DoubleBlockHalf.LOWER ? pos : pos.down();
             if (world.getBlockEntity(blockPos) instanceof @NotNull SmallDoorBlockEntity entity) {
                 if (entity.isJammed() || entity.isBlasted()) {
