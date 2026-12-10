@@ -23,17 +23,15 @@ public class MedicalKitItem extends Item {
 
 
     @Override
-    public @NotNull TypedActionResult<@NotNull ItemStack> use(@NotNull World world, @NotNull PlayerEntity player, @NotNull Hand hand) {
+    public TypedActionResult<ItemStack> use(@NotNull World world, PlayerEntity player, Hand hand) {
+        if (player.getWorld().isClient) return TypedActionResult.pass(player.getStackInHand(hand));
         ItemStack itemStack = player.getStackInHand(hand);
-        if (!player.getWorld().isClient && player.isSneaking()) {
-            PlayerPoisonComponent playerPoison = PlayerPoisonComponent.KEY.get(player);
-            if (!player.isInCreativeMode()) {
-                KinsWatheItems.setItemAfterUsing(player, this, null);
-            }
+        if (player.isSneaking()) {
+            KinsWatheItems.setItemAfterUsing(player, this, null);
             player.sendMessage(Text.literal("You used the Medkit on yourself.").withColor(Color.GREEN.getRGB()), true);
-            playerPoison.reset();
+            PlayerPoisonComponent.KEY.get(player).reset();
             player.playSoundToPlayer(SoundEvents.ENTITY_HORSE_ARMOR, SoundCategory.PLAYERS, 1.0f, 1.0f);
-            return TypedActionResult.success(itemStack, player.getWorld().isClient);
+            return TypedActionResult.success(itemStack);
         }
         return TypedActionResult.pass(itemStack);
     }
@@ -43,9 +41,7 @@ public class MedicalKitItem extends Item {
         if (player.getItemCooldownManager().isCoolingDown(this)) return ActionResult.FAIL;
         if (!player.getWorld().isClient && entity instanceof @NotNull PlayerEntity targetPlayer) {
             PlayerPoisonComponent targetPoison = PlayerPoisonComponent.KEY.get(targetPlayer);
-            if (!player.isInCreativeMode()) {
-                KinsWatheItems.setItemAfterUsing(player, this, null);
-            }
+            KinsWatheItems.setItemAfterUsing(player, this, null);
             targetPoison.reset();
             player.playSoundToPlayer(SoundEvents.ENTITY_HORSE_ARMOR, SoundCategory.PLAYERS, 1.0f, 1.0f);
             return ActionResult.SUCCESS;

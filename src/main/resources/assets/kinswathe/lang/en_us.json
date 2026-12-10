@@ -60,7 +60,7 @@
   "item.kinswathe.blowgun.tooltip": "Point + Use at a player to poison them\nMakes a muzzled noise when shot\n30s CD | Single-Use | Visible (Evil Item)",
 
   "item.kinswathe.capture_device": "Slowness Mine",
-  "item.kinswathe.capture_device.tooltip": "Use on the floor to slow a player who passes it. Can be configured against a specific player\nUse on a player for Specific Activation. Sneak + use on air to clear player specific activation\nHas an arming time of 3s that can be seen by Evils\nBoth Innocents and Evils can see this trap up to 1.5 blocks away\nIf it is Selective Activation then it is only visible to the specified player\n10 CD | Single-Use | Concealed",
+  "item.kinswathe.capture_device.tooltip": "Use on the floor to slow a passes player\nUse on a player for Specific Activation. Sneak + use on air to clear this\nHas an arming time of 3s that can be seen by Evils\nBoth Innocents and Evils can see this trap up to 1.5 blocks away\nIf Selective Activation, then is only visible to the specified player\n10 CD | Single-Use | Concealed",
 
   "item.kinswathe.hunting_knife": "Hunting Knife",
   "item.kinswathe.hunting_knife.tooltip": "Hold + Release to stab a player. Can always attack to knock players back (no cooldown)\nKnife Variant: Has longer holding-time (up to 10s)\nGoes on cooldown if you sprint while holding down (CD is based on sprinting time)\n40s CD (<1-20s CD sprint penalty) | Unlimited | Visible (Evil Item)",

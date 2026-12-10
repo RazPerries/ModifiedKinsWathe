@@ -22,18 +22,15 @@ public class PillItem extends Item {
     public PillItem(@NotNull Settings settings) {super(settings);}
 
     @Override
-    public @NotNull TypedActionResult<@NotNull ItemStack> use(@NotNull World world, @NotNull PlayerEntity player, @NotNull Hand hand) {
+    public TypedActionResult<ItemStack> use(@NotNull World world, PlayerEntity player, Hand hand) {
+        if (player.getWorld().isClient) return TypedActionResult.pass(player.getStackInHand(hand));
         ItemStack itemStack = player.getStackInHand(hand);
-        if (!player.getWorld().isClient && player.isSneaking()) {
-            PlayerPoisonComponent playerPoison = PlayerPoisonComponent.KEY.get(player);
-            if (!player.isInCreativeMode()) {
-                KinsWatheItems.setItemAfterUsing(player, this, null);
-            }
-            itemStack.decrementUnlessCreative(1, player);
+        if (player.isSneaking()) {
+            KinsWatheItems.setItemAfterUsing(player, this, hand);
             player.sendMessage(Text.literal("You used the Pill on yourself.").withColor(Color.GREEN.getRGB()), true);
-            playerPoison.reset();
+            PlayerPoisonComponent.KEY.get(player).reset();
             player.playSoundToPlayer(SoundEvents.ENTITY_PLAYER_BURP, SoundCategory.PLAYERS, 1.0f, 1.0f);
-            return TypedActionResult.success(itemStack, player.getWorld().isClient);
+            return TypedActionResult.success(itemStack);
         }
         return TypedActionResult.pass(itemStack);
     }
@@ -43,10 +40,7 @@ public class PillItem extends Item {
         if (player.getItemCooldownManager().isCoolingDown(this)) return ActionResult.FAIL;
         if (!player.getWorld().isClient && entity instanceof @NotNull PlayerEntity targetPlayer) {
             PlayerPoisonComponent targetPoison = PlayerPoisonComponent.KEY.get(targetPlayer);
-            if (!player.isInCreativeMode()) {
-                KinsWatheItems.setItemAfterUsing(player, this, null);
-            }
-            player.getStackInHand(hand).decrementUnlessCreative(1, player);
+            KinsWatheItems.setItemAfterUsing(player, this, hand);
             targetPoison.reset();
             player.playSoundToPlayer(SoundEvents.ENTITY_PLAYER_BURP, SoundCategory.PLAYERS, 1.0f, 1.0f);
             return ActionResult.SUCCESS;

@@ -30,7 +30,7 @@ public class HunterFovMixin {
             ItemStack stack = this.client.player.getActiveItem();
             Item item = stack.getItem();
             if (item.getUseAction(stack) == UseAction.SPEAR && this.client.player.isSprinting()) {
-                cir.setReturnValue(fov * 1.1D);
+                cir.setReturnValue(fov * 1.05D);
             }
         }
     }

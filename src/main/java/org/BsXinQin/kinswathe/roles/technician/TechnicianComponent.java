@@ -54,6 +54,7 @@ public class TechnicianComponent implements AutoSyncedComponent, ServerTickingCo
         player.getItemCooldownManager().set(KinsWatheItems.ICON_POWER_RESTORATION, GameConstants.ITEM_COOLDOWNS.get(KinsWatheItems.ICON_POWER_RESTORATION));
         WorldBlackoutComponent worldBlackoutComponent = WorldBlackoutComponent.KEY.get(player.getWorld());
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
+        if (!worldBlackoutComponent.isBlackoutActive()) return;
         if (worldBlackoutComponent.ticks < (GameConstants.getInTicks(0,10))) {
             WorldBlackoutComponent.KEY.get(player.getWorld()).setBlackoutTicks(GameConstants.getInTicks(0, 5));
         } else {
@@ -63,7 +64,7 @@ public class TechnicianComponent implements AutoSyncedComponent, ServerTickingCo
             if (serverPlayer == null) continue;
             TechnicianComponent playerBlackout = TechnicianComponent.KEY.get(serverPlayer);
             serverPlayer.playSoundToPlayer(SoundEvents.BLOCK_PISTON_CONTRACT, SoundCategory.PLAYERS, 0.8F, 1.0F);
-            if (!gameWorldComponent.isInnocent(serverPlayer) || gameWorldComponent.isRole(serverPlayer, KinsWatheRoles.TECHNICIAN)) {
+            if (!gameWorldComponent.isInnocent(serverPlayer)) {
                 serverPlayer.sendMessage(Text.literal("Seems like this blackout won't last much longer.").withColor(WatheRoles.KILLER.color()), true);
             }
             playerBlackout.blackoutTicks = 0;
