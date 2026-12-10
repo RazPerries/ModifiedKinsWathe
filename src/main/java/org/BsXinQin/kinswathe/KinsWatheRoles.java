@@ -200,6 +200,7 @@ public class KinsWatheRoles {
             roles.add(noellesrolesRoles("NOISEMAKER"));
             roles.add(noellesrolesRoles("VOODOO"));
             roles.add(noellesrolesRoles("TRAPPER"));
+            roles.add(noellesrolesRoles("CORONER"));
         }
         if (FabricLoader.getInstance().isModLoaded("starexpress")) {
             roles.add(starryexpressRoles("STARSTRUCK"));

@@ -137,6 +137,7 @@ public class KinsWatheShops {
             }
             else if (item == WatheItems.BLACKOUT) PlayerShopComponent.useBlackout(player);
             else if (item == WatheItems.PSYCHO_MODE) PlayerShopComponent.usePsychoMode(player);
+            else if (item == WatheItems.GUN_PSYCHO_MODE) PlayerShopComponent.useGunPsychoMode(player);
             else if (item == WatheItems.TRASH_ITEM) PlayerShopComponent.useTrash(player);
             else if (item == KinsWatheItems.ICON_WEAPON_COOLDOWN_REFRESH) HackerComponent.refreshWeaponCooldown(player);
             else if (item == KinsWatheItems.ICON_ABILITY_COOLDOWN_REFRESH) HackerComponent.refreshAbilityCooldown(player);
