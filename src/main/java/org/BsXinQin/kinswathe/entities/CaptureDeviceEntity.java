@@ -16,6 +16,9 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
 import org.agmas.noellesroles.Noellesroles;
 import org.jetbrains.annotations.NotNull;
@@ -67,11 +70,13 @@ public class CaptureDeviceEntity extends Entity {
                 this.discard();
             }
         }
-        List<PlayerEntity> players = getWorld().getEntitiesByClass(PlayerEntity.class, getBoundingBox().expand(0), (player) -> {
+        List<PlayerEntity> players = getWorld().getEntitiesByClass(PlayerEntity.class, getBoundingBox().expand(0.5F, 1, 0.5F), (player) -> {
             if (!this.isSelectiveTarget()) {
-                return !GameFunctions.isPlayerSpectatingOrCreative(player) && !player.isSneaking() && !player.getUuid().equals(this.getOwner());
+                return !GameFunctions.isPlayerSpectatingOrCreative(player) && !player.isSneaking()
+                        && !player.getUuid().equals(this.getOwner()) && hasLineofSight(player);
             } else {
-                return !GameFunctions.isPlayerSpectatingOrCreative(player) && !player.isSneaking() && player.getUuid().equals(this.getTrackedPlayer());
+                return !GameFunctions.isPlayerSpectatingOrCreative(player) && !player.isSneaking()
+                        && player.getUuid().equals(this.getTrackedPlayer()) && hasLineofSight(player);
             }
         });
 
@@ -94,12 +99,13 @@ public class CaptureDeviceEntity extends Entity {
     @Override
     public ActionResult interact(PlayerEntity player, Hand hand) {
         if (!player.getWorld().isClient) {
-            if (!player.isSpectator()) {
+            if (!player.isSpectator() && player.getMainHandStack().isEmpty() && this.age > 8) {
                 player.getWorld().playSound(this, getBlockPos(), SoundEvents.ENTITY_ZOMBIE_ATTACK_IRON_DOOR, SoundCategory.MASTER, 0.3f, 1.5f);
                 this.discard();
+                return ActionResult.SUCCESS;
             }
         }
-        return ActionResult.SUCCESS;
+        return ActionResult.PASS;
     }
 
     @Override
@@ -119,6 +125,14 @@ public class CaptureDeviceEntity extends Entity {
         if (!this.dataTracker.get(mineOwner).isEmpty()) return UUID.fromString(this.dataTracker.get(mineOwner));
         else return null;
     }
+
+    public boolean hasLineofSight(PlayerEntity caughtPlayer) {
+        Vec3d minePos = this.getPos();
+        Vec3d playerPos = caughtPlayer.getEyePos();
+        BlockHitResult hitResult = this.getWorld().raycast(new RaycastContext(minePos, playerPos, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this));
+        return hitResult == null || hitResult.getPos().equals(playerPos);
+    }
+
 
     public UUID getTrackedPlayer() {
         if (!this.dataTracker.get(trackedPlayer).isEmpty()) return UUID.fromString(this.dataTracker.get(trackedPlayer));

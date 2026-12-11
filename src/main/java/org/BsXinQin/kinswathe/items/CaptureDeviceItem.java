@@ -53,8 +53,8 @@ public class CaptureDeviceItem extends Item implements AdventureUsable {
                     entity.setTrackedPlayer(player.getUuid());
                 }
                 world.spawnEntity(entity);
+                return ActionResult.SUCCESS;
             }
-            return ActionResult.SUCCESS;
         }
         return ActionResult.PASS;
     }
