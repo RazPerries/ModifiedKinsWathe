@@ -95,16 +95,16 @@ public class KinsWatheConfig {
     public int PhysicianPillPrice = 150;
 
     @SerialEntry(comment = "Robot: modify duration and cooldown of ability.")
-    public int RobotAbilityDuration = GameConstants.getInTicks(0,10) / 20;
+    public int RobotAbilityDuration = GameConstants.getInTicks(0,15) / 20;
     @SerialEntry
-    public int RobotAbilityCooldown = GameConstants.getInTicks(1,30) / 20;
+    public int RobotAbilityCooldown = GameConstants.getInTicks(0,60) / 20;
 
     @SerialEntry(comment = "Technician: modify price of props and Capture Device parameter.")
     public int TechnicianWrenchPrice = 100;
     @SerialEntry
     public int TechnicianCaptureDevicePrice = 100;
     @SerialEntry
-    public int TechnicianPowerRestorationPrice = 300;
+    public int TechnicianPowerRestorationPrice = 250;
     @SerialEntry
     public int TechnicianCaptureDeviceStunTime = GameConstants.getInTicks(0,5) / 20;
     @SerialEntry

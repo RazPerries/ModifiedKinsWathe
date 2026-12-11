@@ -50,9 +50,9 @@
   "announcement.goals.kinswathe.robot": "A machine devoid of any emotion.",
 
   "announcement.role.kinswathe.technician": "Technician",
-  "announcement.goals.kinswathe.technician": "Use technology to solve problems!",
+  "announcement.goals.kinswathe.technician": "Fix issues around the train!",
   "item.kinswathe.icon_power_restoration": "Power Restoration",
-  "item.kinswathe.icon_power_restoration.tooltip": "Instantly end blackout effect\nActivated instantly on purchase, 3 minutes cooldown",
+  "item.kinswathe.icon_power_restoration.tooltip": "Reduces blackout duration to 8s.\nCan only be used in an active blackout or if the duration is >5s\nIf the blackout ends in <10s, then the duration is reduced to 5s.\n2m30 CD | Ability",
 
   "announcement.modifier.kinswathe.magnate": "Magnate",
 
@@ -122,7 +122,7 @@
 
   "guidebook.role.kinswathe:hunter": "Hunter",
   "guidebook.role.title.kinswathe:hunter": "Hunting Time",
-  "guidebook.role.description.kinswathe:hunter": "A born chaser, and an athletic runner.\n\n - Has greater move speed when sprinting with a knife held down.\n\n - Has access to the Hunting Knife, a better knife with a longer holding time, shorter knife cooldown, but a cooldown when you stop holding down.\n\nAbility (125 coins):\n\n - Instantly refreshes all knife cooldowns.\n\n - Has a cooldown of 5s.",
+  "guidebook.role.description.kinswathe:hunter": "A born chaser, and an athletic runner.\n\n - Has greater move speed when sprinting with a knife held down.\n\n - Has access to the Hunting Knife (replaced both knives), a better knife with a longer holding time, shorter knife cooldown, but a cooldown when you stop holding down.\n\nAbility (125 coins):\n\n - Instantly refreshes all knife cooldowns.\n\n - Has a cooldown of 5s.",
 
   "guidebook.role.kinswathe:physician": "Physician",
   "guidebook.role.title.kinswathe:physician": "MEDIC HELLLPP",
@@ -130,13 +130,13 @@
 
   "guidebook.role.kinswathe:robot": "Robot",
   "guidebook.role.title.kinswathe:robot": "Clanker",
-  "guidebook.role.description.kinswathe:robot": "A mechanical being with survival measures installed.\n\n - Has an instance of poison defense at the start of the round.\n\n - When poisoned, they are notified. This includes both defended and undefended poisons.\n\n - Poison defense is strictly preventive. If you are already poisoned, then it will do nothing.\n\nAbility (Costs 150 coins):\n\n - When used, refreshes your poison defense. (Does not stack)\n\n - Gives 15s of night vision and x4 stamina regeneration.\n\n - Has a cooldown of 90s.",
+  "guidebook.role.description.kinswathe:robot": "A mechanical being with survival measures installed.\n\n - Has an instance of poison defense at the start of the round.\n\n - When poisoned, they are notified. This includes both defended and undefended poisons.\n\n - Poison defense is strictly preventive. If you are already poisoned, then it will do nothing.\n\nAbility (Costs 150 coins):\n\n - When used, refreshes your poison defense. (Does not stack)\n\n - Gives 15s of night vision and x4 stamina regeneration.\n\n - Has a cooldown of 60s.",
 
-  "guidebook.role.kinswathe:technician": "Technician (DISABLED)",
-  "guidebook.role.title.kinswathe:technician": "TBD",
-  "guidebook.role.description.kinswathe:technician": "A very interesting and OP role. However, it becomes boring if stripped of it's OPness. Needs to be reworked with major considerations.",
+  "guidebook.role.kinswathe:technician": "Technician",
+  "guidebook.role.title.kinswathe:technician": "Im Not the Killer!",
+  "guidebook.role.description.kinswathe:technician": "A train mechanic who has various tools to fix the train.\n\nWrench Item (75 coins):\n\n - Fixes a door. If it is jammed or breached open, then this will undo it.\n\nLockpick (75 coins):\n\n - A standard lockpick that has halved durability (5 uses).\n\nPower Restoration (250 coins):\n\nReduces an active blackout to 8s. If the blackout is ending 10s or lower, then reduces it to 5s.",
 
   "guidebook.role.kinswathe:magnate": "Magnate",
   "guidebook.role.title.kinswathe:magnate": "Hello! I like Money",
-  "guidebook.role.description.kinswathe:magnate": "Gives 5 coins every coin cycle.\n\n - If the player already generates coins, then gives 5 more.\n\n - Can only be given to Innocents that can gain coins. Can be stolen by Graverobber."
+  "guidebook.role.description.kinswathe:magnate": "Gives 5 coins every coin cycle.\n\n - If the player already generates coins, then gives 5 more.\n\n - Cannot give coins if you have a minor outside penalty.\n\n - Can only be given to Innocents that can gain coins. Can be stolen by Graverobber."
 }

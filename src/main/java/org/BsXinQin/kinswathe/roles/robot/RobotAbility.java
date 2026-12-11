@@ -27,10 +27,10 @@ public class RobotAbility {
             if (playerShopComponent.balance > robotComponent.calibrationCost) {
                 playerMoodComponent.setMood(1f);
                 robotComponent.setPoisonImmunity(true);
-                robotComponent.setCalibrationTicks(GameConstants.getInTicks(0, 15));
+                robotComponent.setCalibrationTicks(GameConstants.getInTicks(0, KinsWatheConfig.HANDLER.instance().RobotAbilityDuration));
                 player.playSoundToPlayer(SoundEvents.ENTITY_IRON_GOLEM_HURT, SoundCategory.PLAYERS, 1.0f, 1.0f);
                 playerShopComponent.setBalance(playerShopComponent.balance - robotComponent.calibrationCost);
-                ability.setAbilityCooldown(KinsWatheConfig.HANDLER.instance().RobotAbilityCooldown + GameConstants.getInTicks(0, 15));
+                ability.setAbilityCooldown(KinsWatheConfig.HANDLER.instance().RobotAbilityCooldown + (KinsWatheConfig.HANDLER.instance().RobotAbilityDuration));
             } else {
                 player.sendMessage(Text.translatable("tip.kinswathe.ability.not_enough_money", robotComponent.calibrationCost).formatted(Formatting.DARK_RED), true);
 
